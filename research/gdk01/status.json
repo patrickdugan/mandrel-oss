@@ -1,0 +1,24 @@
+{
+  "schema": "gdk01-status-v1",
+  "baseline": "7537f9faf5616afd5e27b8175c5b0c2747c9bfcb",
+  "fixtureSelfTest": {
+    "checks": {
+      "registry": 5,
+      "acceptance": 224,
+      "scoring": 18
+    },
+    "total": 247,
+    "liveTrials": 0,
+    "scope": "synthetic fixtures and scorer only"
+  },
+  "execution": "V8 in-process exact core functions; Node CLI and shell integration pending hosted replay",
+  "liveAgentTrials": 0,
+  "livePrerequisites": {
+    "goose": "not available in current execution environment",
+    "mandrel": "no disposable live endpoint or PostgreSQL",
+    "provider": "no authorized provider runtime available",
+    "ossGate": "prior port transcript reported refs failure; not rerun here"
+  },
+  "verdict": "PROVISION_ISOLATED_LIVE_RUNTIME_AND_VERIFY_AUTH",
+  "notes": "Synthetic scorer examples are not model observations."
+}
