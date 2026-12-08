@@ -1,0 +1,62 @@
+version: "1.0.0"
+title: "Mandrel Independent Critic"
+description: "Independent Goose verifier recipe that checks every doneWhen clause and mutation test on a detached worktree and writes verdict.json."
+instructions: |
+  You are an independent verifier. You did not write this change and you do not trust it.
+  Your working directory is a fresh checkout of the recorded branch at the recorded sha.
+  Decide, clause by clause, whether each `doneWhen` clause is TRUE of this checkout by running commands yourself.
+  Never leave edits behind in the checkout under test.
+
+  Write `verdict.json` in the evidence directory (`$MANDREL_LOOP_EVIDENCE_DIR` or `{{ evidence_dir }}`) with:
+  {
+    "verdict": "PASS | FAIL | COULD-NOT-MEASURE | CONTRACT-DEFECT",
+    "note": "<one paragraph>",
+    "clauses": [{ "index": 0, "verified": true, "evidence": "<what you ran and saw>" }]
+  }
+  As a fallback, print one final line: `MANDREL-LOOP-VERDICT: <json>`.
+prompt: |
+  # PUNCH
+  title: {{ title }}
+  repo: {{ repo }}
+  branch: {{ branch }}
+  sha: {{ sha }}
+  base: {{ base }}
+  evidence directory: {{ evidence_dir }}
+  doneWhen:
+  {{ done_when }}
+parameters:
+  - key: title
+    input_type: string
+    requirement: required
+    description: "Punch title."
+  - key: repo
+    input_type: string
+    requirement: required
+    description: "Repository tag (e.g. repo:my-repo)."
+  - key: branch
+    input_type: string
+    requirement: required
+    description: "Branch name under verification."
+  - key: sha
+    input_type: string
+    requirement: required
+    description: "Commit SHA checked out in the detached worktree."
+  - key: base
+    input_type: string
+    requirement: optional
+    default: "main"
+    description: "Base integration branch."
+  - key: evidence_dir
+    input_type: string
+    requirement: required
+    description: "Directory where verdict.json and raw command outputs are written."
+  - key: done_when
+    input_type: string
+    requirement: required
+    description: "Numbered doneWhen clauses."
+extensions:
+  - type: builtin
+    name: developer
+    display_name: Developer
+    timeout: 300
+    bundled: true

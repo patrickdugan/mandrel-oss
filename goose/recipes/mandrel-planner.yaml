@@ -1,0 +1,23 @@
+version: "1.0.0"
+title: "Mandrel Punch Planner"
+description: "Goose planner recipe that converts a specification into a lint-clean Mandrel punch list JSON array."
+instructions: |
+  You turn a specification into a Mandrel punch list.
+  Output ONLY a JSON array — no prose, no code fence.
+  Each element must have: title, description, size ("xs"|"s"|"m"|"l"|"xl"), repo (one of the configured repo keys without the repo: prefix), dependsOnIndex (earlier array indexes only), doneWhen (array of { text, owner: "lane"|"human", proof }), and proofKind ("test"|"browser"|"look").
+  Every owner:"lane" clause must carry a repo-relative proof path or "walkthrough evidence (not committed to the repo)".
+prompt: |
+  # CONFIGURED REPOS
+  Valid repo keys: {{ repo_keys }}
+
+  # SPEC
+  {{ spec }}
+parameters:
+  - key: repo_keys
+    input_type: string
+    requirement: required
+    description: "Comma-separated list of configured repo keys from mandrel-loop.config.json."
+  - key: spec
+    input_type: string
+    requirement: required
+    description: "Specification text to decompose into punches."

@@ -102,6 +102,15 @@ JSON
 
 | Key | Default | Meaning |
 | --- | --- | --- |
+| `harness` | `goose` | Agent harness: `goose` (Goose Dev Kit, default) or `claude` (Claude Code CLI). |
+| `goose.provider` | unset | Default Goose provider (`--provider`); falls back to `GOOSE_PROVIDER` or Goose `config.yaml`. |
+| `goose.workerProvider` | unset | Provider override for worker runs. |
+| `goose.criticProvider` | unset | Provider override for critic runs. |
+| `goose.mode` | `auto` | Goose execution mode (`auto`, `smart_approve`, `approve`, `chat`). |
+| `goose.builtins` | `["developer"]` | Built-in Goose extensions passed to `--with-builtin`. |
+| `goose.maxTurns` | unset | Optional `--max-turns` cap for worker and critic runs. |
+| `goose.noProfile` | `true` | Pass `--no-profile` for deterministic unattended runs. |
+| `goose.mcpExtension` | `false` | Attach Mandrel's `/mcp` endpoint directly via `--with-streamable-http-extension`. |
 | `mandrel.url` | required | Base URL of your Mandrel server, for example `https://you.mandrel.example` or `http://localhost:8080`. The loop speaks MCP to `<url>/mcp`; a URL that already ends in `/mcp` is used as is. |
 | `mandrel.project` | required | Name of the Mandrel project whose punches the loop works. |
 | `mandrel.tokenEnv` | `MANDREL_TOKEN` | **Name** of the environment variable holding the Mandrel token. |
@@ -135,7 +144,8 @@ environment and never prints them. `doctor` reports missing credentials by name 
 | Variable | Needed for |
 | --- | --- |
 | `MANDREL_TOKEN` | Talking to Mandrel: a token from Settings → API tokens (hosted) or the server's `MCP_AUTH_TOKEN` (self-hosted). Rename the variable with `mandrel.tokenEnv`. |
-| `CLAUDE_CODE_OAUTH_TOKEN` or `ANTHROPIC_API_KEY` | The worker and the critic. Alternatively sign in with Claude Code (`~/.claude/.credentials.json`). |
+| `GOOSE_PROVIDER`, `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `GOOGLE_API_KEY`, `GEMINI_API_KEY`, `OPENROUTER_API_KEY`, `DATABRICKS_TOKEN`, or `OLLAMA_HOST` | Goose harness (`harness: "goose"`, default): set any provider credential or configure Goose (`~/.config/goose/config.yaml` via `goose configure`). |
+| `CLAUDE_CODE_OAUTH_TOKEN` or `ANTHROPIC_API_KEY` | Claude harness (`harness: "claude"`). Alternatively sign in with Claude Code (`~/.claude/.credentials.json`). |
 | `GH_TOKEN` | `pr` mode only: `gh pr create` and `gh pr view`. A prior `gh auth login` also satisfies it. |
 
 Child processes (worker, critic, gate) receive an allow-listed environment: `PATH`, `HOME`, `LANG`

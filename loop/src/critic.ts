@@ -2,10 +2,11 @@ import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parseClaudeResult, type CostSink } from './claudeRun.js';
+import { type CostSink } from './claudeRun.js';
 import { childEnv } from './auth.js';
 import { loopPunch, type Board, type DoneWhenClause, type Task } from './board.js';
-import { CLAUDE_RUN_CONFIG, CRITIC_CONFIG as C, LOOP_EXHAUSTED_TAG, PLAN_CONFIG, PROOF_REQUIRED_OWNER, REPO_TAG_PREFIX, type CRITIC_VERDICTS } from './config.js';
+import { CLAUDE_RUN_CONFIG, CRITIC_CONFIG as C, LOOP_EXHAUSTED_TAG, PROOF_REQUIRED_OWNER, REPO_TAG_PREFIX, type CRITIC_VERDICTS } from './config.js';
+import { buildAgentInvocation, parseAgentResult } from './harness.js';
 import type { LoopConfig } from './settings.js';
 
 export type Verdict = (typeof CRITIC_VERDICTS)[number];
@@ -221,21 +222,21 @@ export async function runCritic(
       renderDoneWhen(task),
       '',
     ].join('\n');
-    const bin = deps.env[PLAN_CONFIG.binEnv] || PLAN_CONFIG.defaultBin;
-    const ran = deps.exec(bin, [...C.args, C.permissionModeFlag, config.critic.permissionMode, C.modelFlag, config.models.critic], {
+    const inv = buildAgentInvocation('critic', config, deps.env, { [C.evidenceEnv]: ws.evidence });
+    const ran = deps.exec(inv.bin, inv.args, {
       cwd: ws.tree,
       input: prompt,
-      env: { ...childEnv(deps.env), [C.evidenceEnv]: ws.evidence },
+      env: inv.env,
       timeoutMs: C.timeoutMs,
     });
 
-    const result = parseClaudeResult(ran.stdout);
+    const result = parseAgentResult(ran.stdout);
     deps.onCost?.(CLAUDE_RUN_CONFIG.roles.critic, task.id.slice(0, C.idPrefixLength), result.costUsd);
     let verdict: CriticVerdict;
     try {
       verdict = readVerdict(ws.evidence, result.text);
     } catch (e) {
-      const why = ran.status === 0 ? '' : ` (${bin} exited ${ran.status}: ${tail(ran.stderr)})`;
+      const why = ran.status === 0 ? '' : ` (${inv.bin} exited ${ran.status}: ${tail(ran.stderr)})`;
       return cannot(`${(e as Error).message}${why}`);
     }
     return await apply(board, task, claimId, score(verdict, clausesOf(task)), { branch, sha, failures, maxAttempts: config.critic.maxAttempts });

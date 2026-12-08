@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { AUTH_ENV_NAMES } from '../src/auth.js';
 
 /** Name prefixes the README is held to; any other all-caps word is not an env var. */
-const PREFIXES = ['MANDREL_', 'CLAUDE_CODE_', 'ANTHROPIC_', 'GH_'];
+const PREFIXES = ['MANDREL_', 'GOOSE_', 'OPENAI_', 'GOOGLE_', 'GEMINI_', 'OPENROUTER_', 'DATABRICKS_', 'OLLAMA_', 'CLAUDE_CODE_', 'ANTHROPIC_', 'GH_'];
 
 const readme = readFileSync(join(dirname(fileURLToPath(import.meta.url)), '..', 'README.md'), 'utf8');
 

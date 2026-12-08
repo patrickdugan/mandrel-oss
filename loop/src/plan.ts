@@ -10,9 +10,11 @@ import {
   REPO_TAG_PREFIX,
   SIZE_TAG_PREFIX,
 } from './config.js';
-import { parseClaudeResult, type CostSink } from './claudeRun.js';
+import { type CostSink } from './claudeRun.js';
+import { buildAgentInvocation, parseAgentResult } from './harness.js';
 import { formatViolation, lintPunches, type PlannedPunch } from './lint.js';
 import { DEFAULT_LINT_CONFIG, type LintConfig } from './lint.config.js';
+import type { LoopConfig } from './settings.js';
 
 /** Thrown when `plan --apply` is handed punches that fail the authoring rules; nothing is created. */
 export class LintRefusal extends Error {
@@ -68,23 +70,33 @@ export function extractJsonArray(output: string): unknown {
 
 export type PlannerRunner = (prompt: string) => string;
 
-/** Runs the configured claude binary with the prompt on stdin and returns its result text; the run's cost goes to `onCost`. */
-export function claudeRunner(env: NodeJS.ProcessEnv = process.env, onCost?: CostSink): PlannerRunner {
-  const bin = env[PLAN_CONFIG.binEnv] || PLAN_CONFIG.defaultBin;
+/** Runs the configured agent binary (Goose or Claude) with the prompt on stdin and returns its result text; the run's cost goes to `onCost`. */
+export function agentRunner(env: NodeJS.ProcessEnv = process.env, onCost?: CostSink, config?: LoopConfig): PlannerRunner {
+  const inv = config
+    ? buildAgentInvocation('plan', config, env)
+    : {
+        bin: env[PLAN_CONFIG.binEnv] || PLAN_CONFIG.defaultBin,
+        args: [...PLAN_CONFIG.args],
+        env,
+      };
   return (prompt) => {
-    const r = spawnSync(bin, [...PLAN_CONFIG.args], {
+    const r = spawnSync(inv.bin, inv.args, {
       input: prompt,
+      env: inv.env,
       encoding: 'utf8',
       timeout: PLAN_CONFIG.timeoutMs,
       maxBuffer: PLAN_CONFIG.maxBufferBytes,
     });
-    if (r.error) throw new Error(`could not run ${bin}: ${r.error.message}`);
-    const result = parseClaudeResult(r.stdout ?? '');
+    if (r.error) throw new Error(`could not run ${inv.bin}: ${r.error.message}`);
+    const result = parseAgentResult(r.stdout ?? '');
     onCost?.(CLAUDE_RUN_CONFIG.roles.plan, CLAUDE_RUN_CONFIG.noPunch, result.costUsd);
-    if (r.status !== 0) throw new Error(`${bin} exited ${r.status}: ${r.stderr.trim()}`);
+    if (r.status !== 0) throw new Error(`${inv.bin} exited ${r.status}: ${r.stderr.trim()}`);
     return result.text;
   };
 }
+
+/** Backwards-compatible alias for `agentRunner`. */
+export const claudeRunner = agentRunner;
 
 export function readPlannerCard(): string {
   return readFileSync(fileURLToPath(new URL(`../${PLAN_CONFIG.cardPath}`, import.meta.url)), 'utf8');

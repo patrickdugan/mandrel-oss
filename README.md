@@ -262,10 +262,12 @@ recall_thread({ /* task or decision */ })
 
 ---
 
-## The Punch List loop
+## The Punch List loop & Goose Dev Kit (GDK)
 
 Mandrel ships a reference loop that works the punches on your board with a coding agent and an
-independent critic. To install and run it, see [loop/README.md](loop/README.md).
+independent critic, defaulting to the **Goose Dev Kit (`goose`)** agent harness (with Claude Code
+CLI also supported). To install and run the loop, see [loop/README.md](loop/README.md). For native
+Goose MCP extension setup, validated Goose recipes, and `.goosehints`, see [goose/README.md](goose/README.md).
 
 ---
 

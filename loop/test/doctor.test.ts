@@ -21,6 +21,7 @@ function configFile(extra: Record<string, unknown> = {}): string {
   writeFileSync(
     file,
     JSON.stringify({
+      harness: 'claude',
       mandrel: { url: FAKE_URL, project: 'p' },
       models: { worker: 'a', critic: 'b' },
       ...extra,

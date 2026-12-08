@@ -1,0 +1,28 @@
+# Mandrel — Goose Project Hints
+
+Mandrel is a typed-edge knowledge graph and persistent memory MCP server for AI coding agents
+(TypeScript + PostgreSQL/pgvector + local Transformers.js embeddings + React/Vite dashboard).
+
+## Repository Layout
+
+- `mcp-server/` — TypeScript MCP server (gateway + flat tool surfaces, Treewalker graph, local embeddings)
+- `loop/` — `mandrel-loop`, the autonomous Punch List loop (defaults to Goose Dev Kit / `goose run` harness; also supports `claude`)
+- `goose/` — Goose Dev Kit (GDK) MCP extension configs, validated Goose recipes, and installer scripts
+- `adapters/` — MCP HTTP/STDIO bridge adapters for legacy STDIO-only clients
+- `mandrel-command/` — React + Vite web dashboard
+- `scripts/oss-gate.sh` — Single verification gate (deps, type-check, lint, unit tests, shell tests, secret scan, internal-refs ban)
+
+## Using Mandrel MCP Tools in Goose
+
+When the `mandrel` extension is enabled in Goose:
+
+1. Start with `discover({ action: "catalog" })` (gateway surface) or `mandrel_help` (flat surface).
+2. Check active project with `project({ action: "current" })` or switch with `project({ action: "switch", project: "<name>" })`.
+3. Set an active thread (`thread_set`) before storing contexts/decisions so Treewalker auto-threads new memories with honesty-gated similarity checks.
+4. Replay work history with `recall_thread` before making architectural changes.
+
+## Quality Gate
+
+- Always run `npm run type-check`, `npm run lint`, `npm run build`, and `npm test` in modified packages (`loop/`, `mcp-server/`, `mandrel-command/`).
+- Keep `loop/docs` and `docs/loop/runtime-setup.md` in sync with `loop/src/settings.ts` and `loop/src/auth.ts` (enforced by `config-keys-documented.test.ts` and `docs-env-names.test.ts`).
+- Never commit secrets or real tokens; reference credentials by environment variable name only.

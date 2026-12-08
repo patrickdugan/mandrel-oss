@@ -79,7 +79,7 @@ describe('every Claude run reports its cost', () => {
     const h = makeHarness(fakeClaude('[]'));
     const lines: string[] = [];
     const cfg = join(mkdtempSync(join(tmpdir(), 'loop-cost-')), 'c.json');
-    writeFileSync(cfg, JSON.stringify({ mandrel: { url: 'http://localhost:8080', project: 'p' }, models: { worker: 'w', critic: 'c' }, repos: { 'demo-repo': { path: h.repo, gate: 'true' } }, workdir: h.config.workdir }));
+    writeFileSync(cfg, JSON.stringify({ harness: 'claude', mandrel: { url: 'http://localhost:8080', project: 'p' }, models: { worker: 'w', critic: 'c' }, repos: { 'demo-repo': { path: h.repo, gate: 'true' } }, workdir: h.config.workdir }));
     const code = await run(['once', '--config', cfg], { err: (l) => lines.push(l), out: () => undefined, env: { ...h.env, MANDREL_TOKEN: 'placeholder', CLAUDE_CODE_OAUTH_TOKEN: 'placeholder', GH_TOKEN: 'placeholder' }, board: () => h.board, auth: { uid: () => 1000, ghAuthOk: () => true, fileExists: () => true } });
     expect(code, lines.join('\n')).toBe(0);
     expect(lines.some((l) => /^tick: dispatched 1, built, 1 claude run\(s\), cost \$0\.2500$/.test(l))).toBe(true);
@@ -96,7 +96,7 @@ describe('every Claude run reports its cost', () => {
     const spec = join(dir, 'spec.md');
     writeFileSync(spec, 'PLAN-ME');
     const cfg = join(dir, 'c.json');
-    writeFileSync(cfg, JSON.stringify({ mandrel: { url: 'http://localhost:8080', project: 'p' }, models: { worker: 'w', critic: 'c' }, repos: { 'demo-repo': { path: h.repo, gate: 'true' } } }));
+    writeFileSync(cfg, JSON.stringify({ harness: 'claude', mandrel: { url: 'http://localhost:8080', project: 'p' }, models: { worker: 'w', critic: 'c' }, repos: { 'demo-repo': { path: h.repo, gate: 'true' } } }));
     const out = join(dir, 'punches.json');
     const argvLog = join(h.bin, 'argv');
     const errs: string[] = [];

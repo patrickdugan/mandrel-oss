@@ -1,0 +1,29 @@
+{
+  "harness": "goose",
+  "goose": {
+    "provider": "openai",
+    "workerProvider": "openai",
+    "criticProvider": "anthropic",
+    "mode": "auto",
+    "builtins": ["developer"],
+    "noProfile": true,
+    "mcpExtension": false
+  },
+  "mandrel": {
+    "url": "http://localhost:8080",
+    "project": "my-project"
+  },
+  "repos": {
+    "my-repo": {
+      "path": "./my-repo",
+      "gate": "bash scripts/oss-gate.sh"
+    }
+  },
+  "models": {
+    "worker": "gpt-5.4",
+    "critic": "claude-opus-4-1"
+  },
+  "merge": {
+    "mode": "pr"
+  }
+}

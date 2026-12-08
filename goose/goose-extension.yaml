@@ -1,0 +1,45 @@
+# Mandrel MCP Extension snippets for Goose Dev Kit (GDK)
+#
+# Merge ONE of the extension blocks below under `extensions:` in your Goose config.yaml:
+#   - Linux/macOS: ~/.config/goose/config.yaml
+#   - Windows:     %APPDATA%\Block\goose\config\config.yaml
+#
+# Option 1 (Recommended): Native Streamable HTTP MCP directly to Mandrel's /mcp endpoint.
+# Requires no local bridge process. Set MANDREL_TOKEN in your environment (or Goose keychain).
+
+extensions:
+  mandrel:
+    enabled: true
+    type: streamable_http
+    name: mandrel
+    display_name: Mandrel Memory Graph
+    description: Persistent typed-edge knowledge graph, decisions, tasks, and story recall (Treewalker)
+    uri: http://localhost:8080/mcp
+    timeout: 60
+    headers:
+      Authorization: "Bearer ${MANDREL_TOKEN}"
+      X-Actor-ID: "goose"
+    bundled: false
+
+# Option 2 (Fallback): STDIO adapter for local environments that prefer a subprocess launcher.
+#
+# extensions:
+#   mandrel_stdio:
+#     enabled: true
+#     type: stdio
+#     name: mandrel_stdio
+#     display_name: Mandrel (STDIO Adapter)
+#     description: Persistent typed-edge knowledge graph via local STDIO-to-HTTP adapter
+#     cmd: npx
+#     args:
+#       - tsx
+#       - adapters/mcp-http-adapter.ts
+#     envs:
+#       MANDREL_URL: http://localhost:8080
+#       MANDREL_TIMEOUT: "30000"
+#       MANDREL_RETRIES: "3"
+#       MANDREL_DEBUG: "false"
+#     env_keys:
+#       - MANDREL_TOKEN
+#     timeout: 60
+#     bundled: false
