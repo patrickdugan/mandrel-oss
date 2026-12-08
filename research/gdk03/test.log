@@ -1,0 +1,14 @@
+test_budget (test_coordinator.CoordinatorTests.test_budget) ... ok
+test_candidates_and_corruption (test_coordinator.CoordinatorTests.test_candidates_and_corruption) ... ok
+test_clock_rollback (test_coordinator.CoordinatorTests.test_clock_rollback) ... ok
+test_concurrent_claims (test_coordinator.CoordinatorTests.test_concurrent_claims) ... ok
+test_foreign_head (test_coordinator.CoordinatorTests.test_foreign_head) ... ok
+test_git_cas_lost_response (test_coordinator.CoordinatorTests.test_git_cas_lost_response) ... ok
+test_loopback_capabilities (test_coordinator.CoordinatorTests.test_loopback_capabilities) ... ok
+test_offline_container_command (test_coordinator.CoordinatorTests.test_offline_container_command) ... ok
+test_restart_and_fence (test_coordinator.CoordinatorTests.test_restart_and_fence) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.804s
+
+OK
