@@ -1,0 +1,19 @@
+test_budget_refuses_before_provider (test_bridge.BridgeTests.test_budget_refuses_before_provider) ... ok
+test_claim_renew_fenced_receipt_release (test_bridge.BridgeTests.test_claim_renew_fenced_receipt_release) ... ok
+test_disabled_fencing_response_refused (test_bridge.BridgeTests.test_disabled_fencing_response_refused) ... ok
+test_initial_refusal_creates_no_local_lease (test_bridge.BridgeTests.test_initial_refusal_creates_no_local_lease) ... ok
+test_local_claim_conflict_releases_remote (test_bridge.BridgeTests.test_local_claim_conflict_releases_remote) ... ok
+test_lost_lease_during_call_is_charged (test_bridge.BridgeTests.test_lost_lease_during_call_is_charged) ... ok
+test_non_loopback_rejected (test_bridge.BridgeTests.test_non_loopback_rejected) ... ok
+test_overrun_quarantines (test_bridge.BridgeTests.test_overrun_quarantines) ... ok
+test_receipt_refusal_closes_attempt (test_bridge.BridgeTests.test_receipt_refusal_closes_attempt) ... ok
+test_renew_failure_kills_real_worker (test_bridge.BridgeTests.test_renew_failure_kills_real_worker) ... ok
+test_unknown_usage_stays_reserved_across_restart (test_bridge.BridgeTests.test_unknown_usage_stays_reserved_across_restart) ... ok
+test_watch_deadline_kills_process (test_bridge.BridgeTests.test_watch_deadline_kills_process) ... ok
+test_watch_success (test_bridge.BridgeTests.test_watch_success) ... ok
+test_wrong_renew_token_kills_worker (test_bridge.BridgeTests.test_wrong_renew_token_kills_worker) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 8.374s
+
+OK

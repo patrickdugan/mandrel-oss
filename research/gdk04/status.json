@@ -1,0 +1,19 @@
+{
+  "baseline": "2dbbe3fb700fc33fb1f760f5211b36b146e9f85c",
+  "python": "3.13.5",
+  "localTests": {
+    "passed": 14,
+    "failed": 0,
+    "seconds": 8.374,
+    "scope": "real SQLite, loopback HTTP contract fixture, trusted POSIX subprocesses, simulated provider callbacks"
+  },
+  "testedBlobs": {
+    "research/gdk04/bridge.py": "55dd5a2d2e29e6f3be78c2a816e7b8ad0fefa215",
+    "research/gdk04/test_bridge.py": "ee3383d909f2385d05bba7b855ebda0179b37a9b",
+    "research/gdk03/coordinator.py": "0a6433d0328980f489b53a2ddeb0a4bd234d19e8"
+  },
+  "liveMandrelTrials": 0,
+  "liveModelTrials": 0,
+  "hostedCI": "unverified",
+  "verdict": "RUN_DISPOSABLE_POSTGRES_CLAIM_GATE"
+}
