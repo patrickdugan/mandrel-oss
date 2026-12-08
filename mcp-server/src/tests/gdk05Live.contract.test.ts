@@ -64,7 +64,7 @@ describe.skipIf(!enabled)('GDK-05 live infrastructure gate', () => {
   const pass = (name: string) => { checks.push(name); };
   const probe = (op: string, actor: string, extras: Record<string, unknown> = {}) => runProbe({ base, bearer, project, task, actor, connection: `gdk05-${actor}`, op, ...extras });
   const row = async (id = task) => {
-    const r = await db.query('SELECT project_id::text, claim_id::text, claim_actor, version, metadata FROM tasks WHERE id=$1', [id]);
+    const r = await db.query('SELECT project_id::text, claim_id::text, claim_actor, claim_expires_at::text, version, metadata FROM tasks WHERE id=$1', [id]);
     check(r.rowCount === 1, 'fixture missing');
     return r.rows[0];
   };
@@ -100,24 +100,60 @@ describe.skipIf(!enabled)('GDK-05 live infrastructure gate', () => {
 
   test('auth, eight claimants, stale fencing, scoped write, release, independent audit', async () => {
     const headers = { Authorization: `Bearer ${bearer}`, 'X-Mandrel-Project': project, 'X-Connection-ID': 'gdk05-negative', 'X-Actor-ID': 'negative' };
+    const explained = {
+      claim: ['projectId', 'taskId', 'allowedStatuses', 'leaseSeconds'],
+      renew: ['projectId', 'taskId', 'claimId', 'leaseSeconds'],
+      release: ['projectId', 'taskId', 'claimId'],
+      update: ['projectId', 'taskId', 'claimId', 'metadata'],
+    };
+    for (const [op, parameters] of Object.entries(explained)) {
+      const response = await raw('discover', { action: 'explain', tool: 'task', op }, headers);
+      const contract = response.body.result?.structuredContent;
+      const properties = contract?.inputSchema?.properties;
+      check(response.status === 200 && response.body.success === true && contract?.ok === true &&
+        properties?.action?.const === op && parameters.every(parameter => Object.hasOwn(properties, parameter)) &&
+        Boolean(contract.outputSchema), `discover/explain missing contract for task.${op}`);
+    }
+    pass('discover-claim-contracts');
+    const actorless = { ...headers, 'X-Actor-ID': '' };
     const args = { projectId: project, taskId: task, metadata: { gdk05Unauthorized: true } };
     const initial = await row();
     const missing = await raw('task_update', args, { ...headers, Authorization: '' });
     const invalid = await raw('task_update', args, { ...headers, Authorization: `Bearer ${randomBytes(32).toString('hex')}` });
-    const noActor = await raw('task_update', args, { ...headers, 'X-Actor-ID': '' });
-    check(missing.status === 401 && invalid.status === 401 && noActor.status === 403, 'credential or actor refusal missing');
+    check(missing.status === 401 && invalid.status === 401,
+      `incorrect authorization statuses (missing bearer=${missing.status}, invalid bearer=${invalid.status})`);
+    for (const [surface, operation] of [
+      ['task_update', args],
+      ['task', { action: 'update', ...args }],
+      ['task_claim', { projectId: project, taskId: task, leaseSeconds: 60 }],
+    ] as const) {
+      const result = await raw(surface, operation, actorless);
+      check(result.status === 403 && result.body.success === false && result.body.result?.isError === true,
+        `missing actor not refused by ${surface} (status=${result.status})`);
+    }
     check((await row()).version === initial.version, 'unauthorized update changed row'); pass('auth-and-actor');
     const foreign = await row(otherTask);
     const cross = await raw('task_claim', { projectId: other, taskId: otherTask, leaseSeconds: 60 }, headers);
-    check(cross.status >= 400 || cross.body.result?.isError === true || cross.body.result?.structuredContent?.claimed === false, 'cross-project claim accepted');
+    check(cross.status === 409 && cross.body.success === false && cross.body.result?.isError === true,
+      `cross-project claim did not return binding conflict (status=${cross.status})`);
     check((await row(otherTask)).version === foreign.version, 'foreign row changed'); pass('bound-project');
     const race = await Promise.all(Array.from({ length: 8 }, (_, i) => probe('claim', `race-${i}`)));
     const winners = race.flatMap((r, i) => r.ok && r.claim ? [{ actor: `race-${i}`, claim: r.claim }] : []);
     check(winners.length === 1 && race.filter(r => !r.ok).length === 7, 'claim race did not have one winner');
     const old = winners[0];
     check((await row()).claim_id === old.claim && (await row()).claim_actor === old.actor, 'winner mismatch in database');
-    const firstAudit = await db.query("SELECT count(*)::int AS n FROM task_claim_events WHERE task_id=$1 AND event_type='claim_won'", [task]);
-    check(firstAudit.rows[0].n === 1, 'winner audit mismatch'); pass('race-and-audit');
+    const firstAudit = await db.query("SELECT actor, claim_id::text FROM task_claim_events WHERE task_id=$1 AND project_id=$2 AND event_type='claim_won'", [task, project]);
+    check(firstAudit.rowCount === 1 && firstAudit.rows[0].actor === old.actor && firstAudit.rows[0].claim_id === old.claim, 'winner audit mismatch'); pass('race-and-audit');
+    const beforeActorless = await row();
+    for (const surface of ['task_renew', 'task_release']) {
+      const result = await raw(surface, { projectId: project, taskId: task, claimId: old.claim }, actorless);
+      check(result.status === 403 && result.body.success === false && result.body.result?.isError === true,
+        `missing actor not refused by ${surface} (status=${result.status})`);
+    }
+    const afterActorless = await row();
+    check(afterActorless.claim_id === old.claim && afterActorless.version === beforeActorless.version &&
+      afterActorless.claim_expires_at === beforeActorless.claim_expires_at, 'actorless lifecycle call changed task');
+    pass('actor-required-for-claim-lifecycle');
     check((await probe('renew', old.actor, { claim: old.claim })).claim === old.claim, 'renewal failed');
     const first = await probe('record', old.actor, { claim: old.claim, evidence: 'first reviewed result' });
     check(first.ok && first.digest === sha('first reviewed result') && (await row()).metadata.gdk04Receipt === first.digest, 'first receipt not persisted'); pass('fenced-receipt');
@@ -133,13 +169,17 @@ describe.skipIf(!enabled)('GDK-05 live infrastructure gate', () => {
       check(!result.ok, 'stale claim operation accepted');
     }
     const afterStale = await row();
-    check(afterStale.claim_id === next.claim && afterStale.version === beforeStale.version && afterStale.metadata.gdk04Receipt === first.digest, 'stale operation changed state'); pass('replacement-fencing');
+    check(afterStale.claim_id === next.claim && afterStale.version === beforeStale.version &&
+      afterStale.claim_expires_at === beforeStale.claim_expires_at && afterStale.metadata.gdk04Receipt === first.digest,
+      'stale operation changed state'); pass('replacement-fencing');
     const second = await probe('record', 'replacement', { claim: next.claim, evidence: 'replacement reviewed result' });
     check(second.ok && second.digest === sha('replacement reviewed result') && (await row()).metadata.gdk04Receipt === second.digest, 'replacement receipt failed');
     check((await probe('release', 'replacement', { claim: next.claim })).ok && (await row()).claim_id === null, 'release failed'); pass('replacement-release');
     const events = await db.query('SELECT event_type, count(*)::int AS n FROM task_claim_events WHERE task_id=$1 AND project_id=$2 GROUP BY event_type ORDER BY event_type', [task, project]);
     const counts = Object.fromEntries(events.rows.map(r => [r.event_type, r.n]));
     check(counts.claim_won === 2 && counts.claim_rejected >= 7 && counts.renew_rejected >= 1 && counts.release_rejected >= 1 && counts.fence_rejected >= 1 && counts.claim_released >= 1, 'audit events incomplete');
+    const replacementAudit = await db.query("SELECT actor, claim_id::text, previous_claim_id::text FROM task_claim_events WHERE task_id=$1 AND project_id=$2 AND event_type='claim_won' AND claim_id=$3", [task, project, next.claim]);
+    check(replacementAudit.rowCount === 1 && replacementAudit.rows[0].actor === 'replacement' && replacementAudit.rows[0].previous_claim_id === old.claim, 'replacement audit mismatch');
     check((await row(otherTask)).version === foreign.version, 'foreign task changed'); pass('final-audit');
     process.stdout.write(`GDK05_RECEIPT ${JSON.stringify({ checks, counts, claimants: 8, initialWinners: 1, actualDatabase: true, actualHttp: true, actualPythonAdapter: true, embeddingStub: true, expiry: 'sql-fixture' })}\n`);
   }, 90000);

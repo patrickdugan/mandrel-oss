@@ -154,6 +154,13 @@ export const ACTION_TOOLS: ReadonlySet<string> = new Set<string>([
   'decision_record',
 ]);
 
+const CLAIM_WRITE_TOOLS: ReadonlySet<string> = new Set([
+  'task_claim',
+  'task_renew',
+  'task_release',
+  'task_update',
+]);
+
 /**
  * Lazily ensure a DB session exists for this connection BEFORE a content-
  * producing tool writes, so the write attaches to the correct per-connection
@@ -205,11 +212,7 @@ export function actorRequirementError(toolName: string, actor?: string): Error |
   return new ActorRequirementError(toolName);
 }
 
-export async function ensureSessionForAction(toolName: string, connectionId?: string, actor?: string): Promise<void> {
-  // Phase 4 header-less tightening — evaluated BEFORE the swallow-try below so a rejection
-  // PROPAGATES out of the gate (to routeExecutorInner's catch → formatMcpError → a clear
-  // error response), rather than being swallowed like a best-effort tracking hiccup. Dark by
-  // default (requireActor=false → this is a no-op and the anonymous path is unchanged).
+function enforceActorRequirement(toolName: string, connectionId?: string, actor?: string): void {
   const rejection = actorRequirementError(toolName, actor);
   if (rejection) {
     logger.warn(
@@ -218,6 +221,10 @@ export async function ensureSessionForAction(toolName: string, connectionId?: st
     );
     throw rejection;
   }
+}
+
+export async function ensureSessionForAction(toolName: string, connectionId?: string, actor?: string): Promise<void> {
+  enforceActorRequirement(toolName, connectionId, actor);
 
   try {
     const connId = connectionId ?? 'stdio';
@@ -738,6 +745,12 @@ async function routeExecutorInner(
       identified: context?.identified,
       hasExplicitProject: binding.projectId !== undefined || namesExplicitTarget,
     });
+
+    // The claim lifecycle and task updates require an actor on inbound transports
+    // when configured. They still do not create a session as a side effect.
+    if (context?.identified !== undefined && CLAIM_WRITE_TOOLS.has(toolName)) {
+      enforceActorRequirement(toolName, context.connectionId, context.actor);
+    }
 
     // P-B ACTION GATE: lazily create this connection's DB session ONLY when a
     // content-producing tool runs. Passive/read tools fall straight through and

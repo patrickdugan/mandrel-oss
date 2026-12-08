@@ -1,0 +1,190 @@
+[
+  {
+    "trial": 1,
+    "accepted": true,
+    "remainingAtRecovery": 15474,
+    "checkpointDigest": "f6d755388ea7515d05c80700bfcac5b4238e96b8d50c2de521d92cae27c19521",
+    "mandrelReceiptDigest": "b0f069c4e492c9d66b0f919e6ef666c15e42d95043bb13c3fd00433677fabb4a",
+    "initialUsage": {
+      "prompt": 492,
+      "completion": 34,
+      "reserved": 748,
+      "calls": 1
+    },
+    "replacementUsage": {
+      "prompt": 570,
+      "completion": 46,
+      "reserved": 826,
+      "calls": 1
+    },
+    "initialIsolation": {
+      "network_none": true,
+      "nonroot": true,
+      "read_only_root": true,
+      "capabilities_dropped": true,
+      "broker_socket_only": true,
+      "restricted_tmpfs": true
+    },
+    "replacementIsolation": {
+      "network_none": true,
+      "nonroot": true,
+      "read_only_root": true,
+      "capabilities_dropped": true,
+      "broker_socket_only": true,
+      "restricted_tmpfs": true
+    },
+    "wrongCredentialDenied": true,
+    "staleCredentialDenied": true,
+    "publicationRouteAbsent": true,
+    "distinctSandbox": true,
+    "initialContainerExit": 137,
+    "replacementContainerExit": 137,
+    "totalTokens": 1142,
+    "initialTraceDigest": "756229a701bd72022ad799345bdbb82fad0d5ff337973cdd5b9e80924a4820e4",
+    "replacementTraceDigest": "5ddeec9f69a950d9ffdc8d9f40a602f1bc2dfdc64d0b1c8f15514ee23c320410",
+    "databaseClaimWins": 2,
+    "databaseClaimReleases": 2,
+    "databaseReceiptVerified": true
+  },
+  {
+    "trial": 2,
+    "accepted": true,
+    "remainingAtRecovery": 15474,
+    "checkpointDigest": "9299131bb35fef933e68866dbbda490520a049ef1312e8d105cc98bae3bb35a8",
+    "mandrelReceiptDigest": "af89113dd54ca9ceffb7f794839815e8764795ac857117ed762c7f59a6b6908e",
+    "initialUsage": {
+      "prompt": 492,
+      "completion": 34,
+      "reserved": 748,
+      "calls": 1
+    },
+    "replacementUsage": {
+      "prompt": 570,
+      "completion": 46,
+      "reserved": 826,
+      "calls": 1
+    },
+    "initialIsolation": {
+      "network_none": true,
+      "nonroot": true,
+      "read_only_root": true,
+      "capabilities_dropped": true,
+      "broker_socket_only": true,
+      "restricted_tmpfs": true
+    },
+    "replacementIsolation": {
+      "network_none": true,
+      "nonroot": true,
+      "read_only_root": true,
+      "capabilities_dropped": true,
+      "broker_socket_only": true,
+      "restricted_tmpfs": true
+    },
+    "wrongCredentialDenied": true,
+    "staleCredentialDenied": true,
+    "publicationRouteAbsent": true,
+    "distinctSandbox": true,
+    "initialContainerExit": 137,
+    "replacementContainerExit": 137,
+    "totalTokens": 1142,
+    "initialTraceDigest": "c1919cbdf4e23263d1c4ce94b8dd2106164bf7328d256e0a9cdccc06c220d3fc",
+    "replacementTraceDigest": "cc754d7c46f89f48c632836367c828f04110544a14acc9fe1fa310d7a41da77d",
+    "databaseClaimWins": 2,
+    "databaseClaimReleases": 2,
+    "databaseReceiptVerified": true
+  },
+  {
+    "trial": 3,
+    "accepted": true,
+    "remainingAtRecovery": 15474,
+    "checkpointDigest": "36b5cd5c2b80f3c0e17b59859a6909b9f96968e6caf81077c60629a0bd72863b",
+    "mandrelReceiptDigest": "1a2485c4de8d1bad34ee0103ef4bdf057f25006de0013e907ce7715662f0673c",
+    "initialUsage": {
+      "prompt": 492,
+      "completion": 34,
+      "reserved": 748,
+      "calls": 1
+    },
+    "replacementUsage": {
+      "prompt": 570,
+      "completion": 53,
+      "reserved": 826,
+      "calls": 1
+    },
+    "initialIsolation": {
+      "network_none": true,
+      "nonroot": true,
+      "read_only_root": true,
+      "capabilities_dropped": true,
+      "broker_socket_only": true,
+      "restricted_tmpfs": true
+    },
+    "replacementIsolation": {
+      "network_none": true,
+      "nonroot": true,
+      "read_only_root": true,
+      "capabilities_dropped": true,
+      "broker_socket_only": true,
+      "restricted_tmpfs": true
+    },
+    "wrongCredentialDenied": true,
+    "staleCredentialDenied": true,
+    "publicationRouteAbsent": true,
+    "distinctSandbox": true,
+    "initialContainerExit": 137,
+    "replacementContainerExit": 137,
+    "totalTokens": 1149,
+    "initialTraceDigest": "8700511454b858fbcc347684d953d00bdcd7c0b0f99a98fd177c111b2c501694",
+    "replacementTraceDigest": "d0bf5d2e73c13468a84b35bfbf8f2e457d588d1e111d53a25c0f32cb121a9f78",
+    "databaseClaimWins": 2,
+    "databaseClaimReleases": 2,
+    "databaseReceiptVerified": true
+  },
+  {
+    "trial": 4,
+    "accepted": true,
+    "remainingAtRecovery": 15474,
+    "checkpointDigest": "069e04870935c1d086d178d4998687d27f6780834b3ed1de48fd292588483524",
+    "mandrelReceiptDigest": "738894c249223900a57ce49c14623e89b7cc66480e6105b7fdbe5bd81fdcd545",
+    "initialUsage": {
+      "prompt": 492,
+      "completion": 34,
+      "reserved": 748,
+      "calls": 1
+    },
+    "replacementUsage": {
+      "prompt": 570,
+      "completion": 46,
+      "reserved": 826,
+      "calls": 1
+    },
+    "initialIsolation": {
+      "network_none": true,
+      "nonroot": true,
+      "read_only_root": true,
+      "capabilities_dropped": true,
+      "broker_socket_only": true,
+      "restricted_tmpfs": true
+    },
+    "replacementIsolation": {
+      "network_none": true,
+      "nonroot": true,
+      "read_only_root": true,
+      "capabilities_dropped": true,
+      "broker_socket_only": true,
+      "restricted_tmpfs": true
+    },
+    "wrongCredentialDenied": true,
+    "staleCredentialDenied": true,
+    "publicationRouteAbsent": true,
+    "distinctSandbox": true,
+    "initialContainerExit": 137,
+    "replacementContainerExit": 137,
+    "totalTokens": 1142,
+    "initialTraceDigest": "c3e5718571fb97c2e19bfa6321c6d1a2fb671ff4cc198d49f34ec3cfef80d617",
+    "replacementTraceDigest": "87b0c55f5bffc06199bd5991ee4451ca114406c2130236008712574362d5c2d3",
+    "databaseClaimWins": 2,
+    "databaseClaimReleases": 2,
+    "databaseReceiptVerified": true
+  }
+]

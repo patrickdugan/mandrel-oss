@@ -1,6 +1,6 @@
 /**
  * End-to-end driver for scripts/test/loop-e2e.test.sh: one punch from ready to merged against a real
- * git origin and clone, a FakeBoard, and fake `claude` and `gh` executables. Not a vitest file.
+ * git origin and clone, a FakeBoard, and fake `goose` and `gh` executables. Not a vitest file.
  * Prints one line per mode: `mode=<mode> stages=<ready claimed ...> ticks=<n>`; exits non-zero on failure.
  */
 import { execFileSync } from 'node:child_process';
@@ -25,18 +25,34 @@ function executable(path: string, body: string): string {
   return path;
 }
 
-// Worker: commit a file on the worktree's branch. Critic (told its evidence dir): write a PASS verdict.
-const FAKE_CLAUDE = `#!/usr/bin/env node
+// The default Goose harness passes the prompt on stdin and expects the final assistant text in JSON.
+// The worker commits a file; the critic returns the PASS marker only in its assistant message.
+const FAKE_GOOSE = `#!/usr/bin/env node
 const fs = require('node:fs');
 const { execFileSync } = require('node:child_process');
-const dir = process.env.MANDREL_LOOP_EVIDENCE_DIR;
-if (dir) {
-  fs.writeFileSync(dir + '/verdict.json', JSON.stringify({ verdict: 'PASS', note: 'fake critic', clauses: [{ index: 0, verified: true, evidence: 'fake' }] }));
+const [command, ...args] = process.argv.slice(2);
+const option = (flag) => args.indexOf(flag) === -1 ? undefined : args[args.indexOf(flag) + 1];
+const prompt = fs.readFileSync(0, 'utf8');
+if (command !== 'run' || option('-i') !== '-' || option('--output-format') !== 'json' || !prompt.trim()) {
+  throw new Error('expected a headless Goose invocation with a prompt on stdin and JSON output');
+}
+let text;
+if (process.env.MANDREL_LOOP_EVIDENCE_DIR) {
+  const verdict = { verdict: 'PASS', note: 'fake critic', clauses: [{ index: 0, verified: true, evidence: 'fake' }] };
+  text = 'MANDREL-LOOP-VERDICT:' + JSON.stringify(verdict);
 } else {
   fs.writeFileSync('widget.txt', 'built by the fake worker\\n');
   execFileSync('git', ['add', '-A']);
   execFileSync('git', ['-c', 'user.email=f@x', '-c', 'user.name=F', 'commit', '-q', '-m', 'work']);
+  text = 'built by the fake worker';
 }
+process.stdout.write(JSON.stringify({
+  messages: [
+    { role: 'user', content: [{ type: 'text', text: prompt }] },
+    { role: 'assistant', content: [{ type: 'text', text }] },
+  ],
+  metadata: { status: 'completed' },
+}));
 `;
 
 // gh: \`pr create\` prints a PR url, \`pr view\` reports it merged. Calls are logged beside the script.
@@ -63,7 +79,7 @@ async function runMode(mode: (typeof MODES)[number]): Promise<string> {
   git(clone, 'commit', '-q', '-m', 'init');
   git(clone, 'push', '-q', 'origin', 'main');
 
-  const claude = executable(join(bin, 'claude'), FAKE_CLAUDE);
+  const goose = executable(join(bin, 'goose'), FAKE_GOOSE);
   const ghLog = join(bin, 'gh.log');
   const gh = executable(join(bin, 'gh'), fakeGh(ghLog));
   const config = join(root, 'mandrel-loop.config.json');
@@ -98,8 +114,8 @@ async function runMode(mode: (typeof MODES)[number]): Promise<string> {
     HOME: root,
     LANG: 'C',
     MANDREL_TOKEN: 'e2e-token',
-    ANTHROPIC_API_KEY: 'e2e-key',
-    MANDREL_LOOP_CLAUDE_BIN: claude,
+    OPENAI_API_KEY: 'e2e-key',
+    MANDREL_LOOP_GOOSE_BIN: goose,
     MANDREL_LOOP_GH_BIN: gh,
   };
 

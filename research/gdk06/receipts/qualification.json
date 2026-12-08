@@ -1,0 +1,40 @@
+{
+  "startCommit": "fb2e6c0531ee9cea8a0ac88a1c3999a29468618b",
+  "gooseRunExit": 0,
+  "gooseVersions": {
+    "cli": "1.62.0",
+    "imageId": "sha256:6edfc65563beaaf3047df140eb98b58dfdc8a004b822b08c8207bf4dd777b24e"
+  },
+  "llamaCppImage": "sha256:86d567c6939f23ead1d4383aca5f31fea923c82b65df462f6a929cc71b6b5861",
+  "modelBlob": "sha256:ebfd42b196c529c3b692c549585e62cc6e817b5a5aff8375b3724cdfbafa651a",
+  "cleanup": {
+    "databaseAndRoleRemoved": true,
+    "modelContainerRemoved": true
+  },
+  "sourceSha256": {
+    "research/gdk06/Dockerfile": "edf180c239e44eeec6c1bcebfcd8080632e346a2c337e40f2c8f9697de9492b8",
+    "research/gdk06/broker.py": "e1f51bb037cd2813c87ff5aeff64f423e64133287d154705383427dac7c54003",
+    "research/gdk06/qualify.py": "ba989c9b8f96f6b84914b66d3506a2d09de639c8f938d26dab671d249bdee38c",
+    "research/gdk06/relay.py": "5e8bc2ab46b95a073c86a7d6a953c3362e1f747b3b1db5d2c07e0ac3d3c39118",
+    "research/gdk06/restart_probe.py": "24b39db852ea97424c30a82b341a1e77f1e94d3ee66f3f2300c7001be878c10d",
+    "research/gdk06/run-live.sh": "53c0578cd31be13026b62fc11e6bc43ad8df198ba11551e4c7e33e2660256f15",
+    "research/gdk06/runtime.py": "09021242864055103513d224c3e894c7f6b3648a2fc493ef4d79981c1284c66a",
+    "mcp-server/scripts/gdk06-staging.ts": "67202d87ffebde5748758b53788016aef4580aa3920130cf79236eeb7b362a80"
+  },
+  "baselineOssGate": {
+    "mode": "installed",
+    "exit": 1,
+    "shellFailures": [
+      "loop-e2e.test.sh",
+      "loop-unit.test.sh",
+      "md-allowlist.test.sh"
+    ],
+    "referenceReplay": {
+      "publishedCommits": 6,
+      "banned": 0,
+      "allowed": 138
+    },
+    "privateGateLogSha256": "f2b495a4e97aae9ce42a04560683e442a281277dc3ff75b5339c9c58daafe204",
+    "privateReferenceHistorySha256": "db71d565c260d08a1e05c8281a5c95528843ef2796d8ee66be23a7d20cd0f89d"
+  }
+}

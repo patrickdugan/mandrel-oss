@@ -1,0 +1,134 @@
+{
+  "startingCommit": "fb2e6c0531ee9cea8a0ac88a1c3999a29468618b",
+  "attempts": [
+    {
+      "phase": "independent upstream suites on disposable PostgreSQL",
+      "claimContractPassed": 61,
+      "stressPassed": 7,
+      "stressFailed": 4,
+      "stressExit": 1,
+      "stressFailureCases": [
+        "12 processes racing across 20 rounds",
+        "shipped status guard",
+        "SIGKILL and wall-clock lease expiry",
+        "flag-off incident replay"
+      ],
+      "processGroupError": "process group survived SIGKILL",
+      "independentProcessObservation": {"liveProcessesInFailedGroups": 0, "defunctEsbuildChildren": 3, "defunctNodeChildren": 1, "parentPid": 1},
+      "cleanup": {"database": 0, "role": 0},
+      "privateStressLogSha256": "7745bdfc5c48d7b8ce3427c4f88fac041223871c5da0f76848d39092057dc59b"
+    },
+    {
+      "phase": "complete runner after actor enforcement repair",
+      "liveHttpPassed": 1,
+      "claimContractPassed": 61,
+      "stressPassed": 9,
+      "stressFailed": 2,
+      "exit": 1,
+      "stressFailureCases": [
+        "12 processes racing across 20 rounds",
+        "SIGKILL and wall-clock lease expiry"
+      ],
+      "processGroupError": "process group survived SIGKILL",
+      "independentProcessObservation": {"liveProcessesInFailedGroups": 0, "defunctEsbuildChildren": 1, "defunctNodeChildren": 1, "parentPid": 1},
+      "cleanup": {"database": 0, "role": 0},
+      "privateStressLogSha256": "51392ddf407117eb3d4f71235143a1b5e5435d8d0c56d4191c6712b50a9df700"
+    },
+    {
+      "phase": "complete runner under Linux subreaper",
+      "subreaper": "Tini 0.19.0 amd64",
+      "liveHttpPassed": 1,
+      "claimContractPassed": 61,
+      "stressPassed": 11,
+      "stressFailed": 0,
+      "exit": 0,
+      "barrierRace": {
+        "claimants": 12,
+        "rounds": 20,
+        "attempts": 240,
+        "winners": 20,
+        "typedConflicts": 220,
+        "anomalies": 0,
+        "startSpreadMilliseconds": {"minimum": 2, "maximum": 42}
+      },
+      "leaseExpiry": {
+        "workerKilled": true,
+        "processGroupGone": true,
+        "configuredLeaseSeconds": 2,
+        "competingClaimants": 11,
+        "winners": 1,
+        "oldTokenRefusedOn": ["renew", "release", "update", "claim"]
+      },
+      "scale": {
+        "workers": 20,
+        "tasks": 100,
+        "attempts": 2000,
+        "duplicateClaims": 0,
+        "strandedTasks": 0,
+        "errors": 0
+      },
+      "controls": {
+        "withClaimFlagDisabled": {"unfencedUpdatesAccepted": 11},
+        "mutationRemovingCompareAndSwap": {"testRejectedMutant": true, "winnersAt30ms": 12, "winnersAt0ms": 12}
+      },
+      "cleanup": {"database": 0, "role": 0},
+      "testedLiveHttpSourceSha256": "e80d7b05844f5d7beb406f792e54f904fcecb36c2e3a83ec6765361e2da7bf70",
+      "privateStressLogSha256": "90b075b4fd7b45ecfcc25e0a28b86b2699555f51b539e78c5dde65ea6ac3953d"
+    }
+  ],
+  "asBuiltQualification": {
+    "command": "bash research/gdk05/run-live.sh --run <new-report-dir>",
+    "subreaper": "Tini 0.19.0 amd64",
+    "exit": 0,
+    "liveHttpPassed": 1,
+    "claimContractPassed": 61,
+    "stressPassed": 11,
+    "stressFailed": 0,
+    "discoverActions": ["claim", "renew", "release", "update"],
+    "barrierRace": {
+      "claimants": 12,
+      "rounds": 20,
+      "attempts": 240,
+      "winners": 20,
+      "typedConflicts": 220,
+      "anomalies": 0,
+      "startSpreadMilliseconds": {"minimum": 2, "maximum": 15}
+    },
+    "leaseExpiry": {
+      "workerKilled": true,
+      "processGroupGone": true,
+      "configuredLeaseSeconds": 2,
+      "competingClaimants": 11,
+      "winners": 1,
+      "oldTokenRefusedOn": ["renew", "release", "update", "claim"]
+    },
+    "scale": {
+      "workers": 20,
+      "tasks": 100,
+      "attempts": 2000,
+      "duplicateClaims": 0,
+      "strandedTasks": 0,
+      "errors": 0
+    },
+    "controls": {
+      "withClaimFlagDisabled": {"unfencedUpdatesAccepted": 11},
+      "mutationRemovingCompareAndSwap": {"testRejectedMutant": true, "winnersAt30ms": 12, "winnersAt0ms": 11}
+    },
+    "catalogCleanupAcrossAllAttempts": {
+      "catalogDatabaseTargets": 8,
+      "catalogRoleTargets": 8,
+      "databaseLeftovers": 0,
+      "roleLeftovers": 0,
+      "receiptSha256": "f6035b0e5d42328c01e2b178fde3a92165db74f962597d4f7d239c54c8dc9baf"
+    },
+    "testedSourceSha256": {
+      "research/gdk05/run-live.sh": "3e9507f16e2d3ec4d98dfd9e2b374232d3f573a421d667ca0ad44f6af73ead58",
+      "mcp-server/src/config/sessionConfig.ts": "7c170b5b7b7ad8cb94a8d8637a49ff7fed36e4b669c5746aab2e31e93d726214",
+      "mcp-server/src/routes/index.ts": "d2cf346275f01f2d0e73174ce310f8c2292fd198e6722dc5fa180c0b279bb7d7",
+      "mcp-server/src/tests/gdk05Live.contract.test.ts": "0ddd3fc66c352b5ca4349641a8fde6bdf9745c70fe1dc32acc8cdea9dfe6c601"
+    },
+    "liveReceiptSha256": "c243ccfede678c4c127f04e6295b9edaf29870550e0be6b05c8f1638b0801f92",
+    "privateClaimContractLogSha256": "a0e232cd2909c417e9a220ad1de5dfa0d6a15cb754ffb94d5ce4d1fdd0110d16",
+    "privateStressLogSha256": "84b1964870b808f91e44cb21444d73e42c416ae07b51aa8abc689ea626c58273"
+  }
+}

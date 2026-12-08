@@ -35,6 +35,48 @@ The runner relies on the provisioner's trusted local admin configuration.
 Do not source arbitrary environment files or run on a machine with
 production credentials. Keep all private logs outside the checkout.
 
+The cloud qualification ran Node 22.23.5 with PostgreSQL 17.12 in the
+following disposable image. For a cloud host with Docker and without
+`psql`, this wrapper uses the container's client for the repository
+provisioner's administrative calls. Node connects over a random port
+published only to host loopback. The container sees the checkout on a
+read-only mount so the provisioner can pass the extensions SQL to `psql`.
+Run from the checkout root with Node 22 and the pinned dependencies on disk.
+
+```bash
+(
+  set -euo pipefail
+  umask 077
+  runner=$(mktemp -d /tmp/gdk05-docker.XXXXXXXX)
+  container="mandrel-$(basename "$runner")"
+  trap 'docker rm -f "$container" >/dev/null 2>&1 || true; rm -rf -- "$runner"' EXIT
+  image='pgvector/pgvector@sha256:5b07d56d9dff59b4dcfa6bb385f1870c9c4a2f30389bab4444e8d361e0739061'
+  export POSTGRES_PASSWORD=$(python3 -c 'import secrets; print(secrets.token_hex(24))')
+  docker run --rm -d --name "$container" -e POSTGRES_PASSWORD \
+    -e POSTGRES_HOST_AUTH_METHOD=scram-sha-256 -p 127.0.0.1::5432 \
+    --mount "type=bind,src=$PWD,dst=$PWD,readonly" "$image" >/dev/null
+  unset POSTGRES_PASSWORD
+  timeout 40 bash -c 'until docker exec "$1" pg_isready -h 127.0.0.1 -U postgres; do sleep 1; done' _ "$container"
+  port=$(docker port "$container" 5432/tcp)
+  printf '%s\n' "$container" > "$runner/container"
+  cat > "$runner/psql" <<'SH'
+#!/usr/bin/env bash
+set -euo pipefail
+exec docker exec -i "$(cat "$(dirname "$0")/container")" psql -X -U postgres "$@"
+SH
+  chmod 700 "$runner/psql"
+  PATH="$runner:$PATH" TEST_DB_PORT="${port##*:}" PG_SUPERCMD=env \
+    bash research/gdk05/run-live.sh --run "$(mktemp -u /tmp/gdk05-report.XXXXXXXX)"
+)
+```
+
+On Linux where PID 1 does not reap orphaned children, run the command under
+`tini -s -- bash research/gdk05/run-live.sh --run <new-report-dir>` with the
+same database configuration. The cloud run used Tini 0.19.0 amd64, verified
+against SHA-256 `93dcc18adc78c65a028a84799ecf8ad40c936fdfc5f2a57b1acda5a8117fa82c`.
+The stress harness requires the whole process group to disappear after
+SIGKILL. The subreaper lets the existing check observe that disappearance.
+
 ## Acceptance
 
 All of the following must pass with independent database observations:
@@ -67,7 +109,7 @@ exit-code, commit, test counts and scrubbed stress summaries only.
 If a phase fails, keep private logs, report the actual failure and
 do not advance the gate. Run the canonical OSS gate separately.
 
-## Current result
+## Historical starting result
 
 Live PostgreSQL and actual Mandrel observations: zero. PostgreSQL tools
 and Docker/Goose were absent locally, dependency network resolution
@@ -78,3 +120,20 @@ HTTP contract fixture; TypeScript syntax, Python compilation and shell
 syntax checks passed. Full TypeScript semantic checking, lint and real
 server execution of the new contract are pending. This is an executable
 handoff, with no inference, cloud deployment or production security claim.
+
+## Cloud qualification
+
+The initial live attempt reached real PostgreSQL and failed its actor check.
+An authenticated `task_update` with no actor returned HTTP 200 and changed the
+task version. The actor gate previously covered the three session-creation
+actions. With `MANDREL_SESSION_REQUIRE_ACTOR=true`, the transport now also
+requires an actor on task updates and the claim lifecycle. The rerun passed
+its live HTTP contract and verified both owners against SQL audit rows.
+The completed runner also passed all 61 claim contract tests and all 11
+multiprocess stress tests. The barrier race recorded one winner in each of
+20 rounds with 12 independent processes. A killed worker's lease expired in
+a wall-clock test, and the old claim was refused on all four paths exercised.
+An independent PostgreSQL catalog query found zero leftovers across eight
+provisioned databases and their roles.
+See [the sanitized HTTP receipt](receipts/live-http.json) and
+[the claim stress receipts](receipts/claim-stress.json).

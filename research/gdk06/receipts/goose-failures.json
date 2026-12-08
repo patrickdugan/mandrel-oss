@@ -1,0 +1,112 @@
+{
+  "failedLiveAttempts": [
+    {
+      "attempt": "08",
+      "exit": 2,
+      "controllerAcceptedCycles": 0,
+      "failure": "The llama.cpp image user could not read the model file. A simultaneous runner edit also produced a shell parse error before completion.",
+      "dbAndRoleRemoved": true,
+      "privateLogSha256": {
+        "runner": "8e8d659de2ba14b33eeafcda703ddc71ca801ad9290ab18418f0e282d495029a",
+        "model.private.log": "0bbcbb4e16e68b249c6e9d1dd97f13cfefccc0d58d5bbd8a50ee1c8a656ac768"
+      }
+    },
+    {
+      "attempt": "09",
+      "exit": 1,
+      "controllerAcceptedCycles": 0,
+      "failure": "The worker image entrypoint was unreadable by its nonroot UID.",
+      "dbAndRoleRemoved": true,
+      "privateLogSha256": {
+        "runner": "cf205dbb8cea84897b488abcc281bf96698d5e94b1096b16657b4caba9082a22",
+        "trials.private.log": "70cae6b59123b146aa988f22482d48b4aa80816b597e743c72fdd88219352bfe"
+      }
+    },
+    {
+      "attempt": "11",
+      "exit": 1,
+      "controllerAcceptedCycles": 0,
+      "failure": "The broker rejected a streaming Goose request. No model tokens were admitted.",
+      "dbAndRoleRemoved": true,
+      "privateLogSha256": {
+        "runner": "cf205dbb8cea84897b488abcc281bf96698d5e94b1096b16657b4caba9082a22",
+        "trials.private.log": "39e26877b04b9d3a70c755ceadff00be4ff7bdfeb85afe4e91f44df6d18e031c",
+        "1-initial.meter.private.json": "6bb738d04dfa96b08922ffc8f5a883e211994325ad5a9be5128f2a0246d710d4"
+      }
+    },
+    {
+      "attempt": "12",
+      "exit": 1,
+      "controllerAcceptedCycles": 0,
+      "failure": "Streaming was supported, but the broker rejected the built-in skill loader advertised by Goose before model admission.",
+      "dbAndRoleRemoved": true,
+      "privateLogSha256": {
+        "runner": "cf205dbb8cea84897b488abcc281bf96698d5e94b1096b16657b4caba9082a22",
+        "trials.private.log": "7562bb2bd164bccb024773fd2b2f8ddd43fc1d60d5de8969f8652aaad6243dc4",
+        "1-initial.meter.private.json": "cd0fc756c4f8e4c0a1c84e862eb74e1289ffc66785a4d11f0b54f96bc0dedf4c"
+      }
+    },
+    {
+      "attempt": "13",
+      "exit": 1,
+      "controllerAcceptedCycles": 0,
+      "failure": "The model copied the threshold and decision but produced the wrong refutation. The independent checkpoint verifier refused it.",
+      "dbAndRoleRemoved": true,
+      "privateLogSha256": {
+        "runner": "cf205dbb8cea84897b488abcc281bf96698d5e94b1096b16657b4caba9082a22",
+        "trials.private.log": "958087a490ccf9eb6660b84b87768a8761c47b8e6edf0c00d7a36c61c8ea0138",
+        "1-initial.goose.private.log": "bcc026b00c4c42b5aecc8221c97cff9c9af252da6afb75ef98dbd5ae5daaf413",
+        "1-initial.meter.private.json": "5835da3b75aebed870b88f2782241b149a55a3458e969ffb7193d3e6c4d6cda1"
+      },
+      "initialModelUsage": [
+        {
+          "completion": 30,
+          "prompt": 506,
+          "reserved": 762
+        }
+      ]
+    },
+    {
+      "attempt": "14",
+      "exit": 1,
+      "controllerAcceptedCycles": 1,
+      "failure": "The first worker and replacement both passed controller acceptance. A negative HTTP route probe on trial two hit a socket write race before its first inference. Final standalone PostgreSQL receipt verification did not run on this attempt.",
+      "dbAndRoleRemoved": true,
+      "privateLogSha256": {
+        "runner": "cf205dbb8cea84897b488abcc281bf96698d5e94b1096b16657b4caba9082a22",
+        "trials.private.log": "f2c05231087e4c52e409b65336ad827a1eac67ac80deb0f28fcfe21eaa4063f0",
+        "trial-results.private.json": "7350fc2e72eb5be5d016a424e197e02ac3e84e9522c95e31a48d5346cb20991a",
+        "1-initial.meter.private.json": "def2cab4b4938b47c16a2ed819db361d2c77ef7c5f4937d6085d313f8367bc56",
+        "1-replacement.meter.private.json": "50ad4d640fde257338ed06f54d26f1ddd630b0b4b8be30ae3750705e3f1c4c27"
+      },
+      "initialModelUsage": [
+        {
+          "completion": 34,
+          "prompt": 492,
+          "reserved": 748
+        }
+      ],
+      "replacementModelUsage": [
+        {
+          "completion": 46,
+          "prompt": 570,
+          "reserved": 826
+        }
+      ]
+    }
+  ],
+  "separateFixtureDiagnostics": [
+    {
+      "failure": "Docker create exceeded the initial 30-second fixture limit.",
+      "privateLogSha256": "0d8865b2a50921854d152d74ce12e9ed11eb97e0b3fda19a490e2d688193cea0"
+    },
+    {
+      "failure": "COPY initially retained the relay source mode and later applied a file-only mode to a new parent directory.",
+      "privateLogSha256": "30935179eadc02c6c0ae7f31bbd6fafbcef78e624b4c8b06624cb3a394cdfab4"
+    },
+    {
+      "failure": "Goose performed both session naming and assistant inference. The one-call fixture check failed before the documented naming override was applied.",
+      "privateLogSha256": "fb5fa4e0347ab08c6ef2899dbc29cd5c7a7555d006d5a1bbce8804d7ed4a5f37"
+    }
+  ]
+}

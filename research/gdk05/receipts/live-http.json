@@ -1,0 +1,93 @@
+{
+  "startingCommit": "fb2e6c0531ee9cea8a0ac88a1c3999a29468618b",
+  "environment": {
+    "node": "22.23.5",
+    "postgresql": "17.12",
+    "postgresImage": "pgvector/pgvector@sha256:5b07d56d9dff59b4dcfa6bb385f1870c9c4a2f30389bab4444e8d361e0739061",
+    "dockerServer": "29.9.2",
+    "databaseProvisioner": "scripts/provision-test-db.sh"
+  },
+  "attempts": [
+    {
+      "phase": "preflight",
+      "exit": 2,
+      "error": "missing prerequisite: psql",
+      "privateLogSha256": "3371afdd5e604278836f6b006c63a9f0f4db1ee336ffad96e27a854d05e350d2"
+    },
+    {
+      "phase": "first live attempt",
+      "exit": 1,
+      "error": "credential or actor refusal missing",
+      "cleanup": {"database": 0, "role": 0},
+      "privateLogSha256": "3eb067dfde458595f44d4b952c4fe1d44cac8a49afaeaee795b978e2870dc19d"
+    },
+    {
+      "phase": "live status and state diagnostics",
+      "exit": 1,
+      "missingBearerStatus": 401,
+      "invalidBearerStatus": 401,
+      "missingActorTaskUpdateStatus": 200,
+      "taskVersionChanged": true,
+      "cleanup": {"database": 0, "role": 0},
+      "privateLogSha256": "7a75e89f10a3507b4a3904453435c450095ce58dd98f3d9db1f64b4bc2a77d09"
+    },
+    {
+      "phase": "HTTP contract after actor enforcement repair",
+      "testFilesPassed": 1,
+      "testsPassed": 1,
+      "checks": [
+        "auth-and-actor",
+        "bound-project",
+        "race-and-audit",
+        "actor-required-for-claim-lifecycle",
+        "fenced-receipt",
+        "token-withheld",
+        "replacement-fencing",
+        "replacement-release",
+        "final-audit"
+      ],
+      "counts": {
+        "claim_rejected": 7,
+        "claim_released": 1,
+        "claim_renewed": 3,
+        "claim_won": 2,
+        "fence_rejected": 1,
+        "release_rejected": 1,
+        "renew_rejected": 1
+      },
+      "claimants": 8,
+      "initialWinners": 1,
+      "actualDatabase": true,
+      "actualHttp": true,
+      "actualPythonAdapter": true,
+      "embeddingStub": true,
+      "expiry": "sql-fixture",
+      "receiptSha256": "024f5ee3be9133230d2195ae8789ffd574473826765ca5b4e725087182f2b3fa",
+      "testedSourceSha256": {
+        "mcp-server/src/routes/index.ts": "d2cf346275f01f2d0e73174ce310f8c2292fd198e6722dc5fa180c0b279bb7d7",
+        "mcp-server/src/tests/gdk05Live.contract.test.ts": "79c4438a7893d8beaadc4e718f596f9320f8431447780faf0817b3d1dbeab2af"
+      }
+    },
+    {
+      "phase": "first isolated discovery diagnostic",
+      "launcherExit": 0,
+      "httpTestsExecuted": 0,
+      "verdict": "missing required live test receipt",
+      "cleanup": {"database": 0, "role": 0},
+      "privateCleanupLogSha256": "2237472eb7db81a16a46a56412263628b9f877fd7d31f00051670d169e18f1cc"
+    },
+    {
+      "phase": "isolated HTTP suite with authenticated discovery",
+      "exit": 0,
+      "testsPassed": 1,
+      "additionalCheck": "discover-claim-contracts",
+      "explainedTaskActions": ["claim", "renew", "release", "update"],
+      "cleanup": {"database": 0, "role": 0},
+      "receiptSha256": "c243ccfede678c4c127f04e6295b9edaf29870550e0be6b05c8f1638b0801f92",
+      "testedSourceSha256": {
+        "mcp-server/src/routes/index.ts": "d2cf346275f01f2d0e73174ce310f8c2292fd198e6722dc5fa180c0b279bb7d7",
+        "mcp-server/src/tests/gdk05Live.contract.test.ts": "0ddd3fc66c352b5ca4349641a8fde6bdf9745c70fe1dc32acc8cdea9dfe6c601"
+      }
+    }
+  ]
+}
