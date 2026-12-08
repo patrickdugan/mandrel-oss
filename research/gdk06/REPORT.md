@@ -9,7 +9,20 @@ migrated and dropped uniquely owned disposable databases. The local model
 was Qwen3 0.6B Q4_K_M on pinned llama.cpp CPU inference. No paid provider,
 cloud service provisioning or production deployment was used.
 
+One private Docker diagnostic captured a disposable database credential.
+The associated role was removed and a catalog query found zero qualification
+databases and roles left. Published receipts contain scrubbed observations
+and hashes of private evidence.
+
 ## Infrastructure and coordination
+
+The canonical OSS gate exited 0 on code commit
+`456e81279b10ed868f71411bfed4fb8a77e9b9fa` after a clean installation through
+the configured package proxy. All seven stages passed, including 36 shell
+tests. The MCP server build also passed. The baseline gate exposed stale
+Goose fixtures and unlisted documentation. A later run without the package
+proxy could not measure dependency installation. No hosted check run was
+reported for the qualified code commit. [Canonical gate receipt](receipts/oss-gate.json)
 
 | Claim | Observation |
 | --- | --- |
@@ -31,7 +44,8 @@ replacement recovered the approved threshold, accepted decision, refutation
 and 15,474 remaining tokens. PostgreSQL independently confirmed the receipt
 digest, two claim wins and two releases for every task. Each container was
 confirmed stopped and removed. The network, user, filesystem and mount checks
-passed, and wrong and stale inference credentials were denied.
+passed, and wrong and stale inference credentials were denied. A separate
+broker probe also verified expiration at a one-second test TTL.
 
 | Trial | Initial tokens | Recovery tokens | Total tokens |
 | --- | ---: | ---: | ---: |
@@ -59,12 +73,26 @@ adapter's lifecycle operations report blocked.
 The registered GDK-02 study uses 32 tasks in four matched arms and measures
 the paired difference between interrupted Mandrel and interrupted native
 Goose. The study requires verified direct Goose MCP authorization, comparable
-durable native session storage and 32 live fault schedules before enrollment.
+durable native session storage and matched budgets. The registration also calls
+for a separate replay of 32 live fault schedules.
+The actual Goose transport sent the literal bearer placeholder and no project
+header with the shipped extension configuration during a separate header
+fixture probe. Declaring the environment key and providing the project header
+made Goose send the expected bearer, actor and project. The fixture observed
+the discovery request. Direct Goose reads and writes against live Mandrel
+remain unverified. Mandrel's transport reads the project header from the
+client, while its token principal carries user and actor identity. A scoped
+worker endpoint must enforce the assigned project independently of client
+headers.
+
 The four-arm study has no observations. Completion, recovery cost, repeated
 work, checkpoint fidelity, violations and the four-net-win threshold remain
 unmeasured at benchmark scale.
 
-The next justified compute action is an isolated direct Goose MCP authorization
-probe on this local inference stack. Verify header propagation, two-project
-read and write isolation, and persistence by server-side audit. Then replay the
-registered live fault schedules before enrolling any of the 32 task pairs.
+The next justified compute action is a direct Goose MCP probe against a
+disposable Mandrel server through a controller-owned endpoint that enforces
+project scope and expiration. Verify two-project read and write isolation
+and persistence by server-side audit. Use the local inference stack for that
+probe and the registered fault schedules.
+
+[Header and credential receipts](receipts/preflight.json)
