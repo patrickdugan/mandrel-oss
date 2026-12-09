@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { dirname, isAbsolute, join, resolve } from 'node:path';
 import { z } from 'zod';
-import { CONFIG_DEFAULTS as D, MERGE_MODES, PERMISSION_MODES } from './config.js';
+import { CONFIG_DEFAULTS as D, GOOSE_MODES, HARNESSES, MERGE_MODES, PERMISSION_MODES } from './config.js';
 
 const repoSchema = z.strictObject({
   path: z.string().min(1),
@@ -25,12 +25,37 @@ const mergeMode = z.enum(MERGE_MODES, {
       ? { message: `merge.mode: "${String(issue.received)}" is not supported (expected ${MERGE_MODES.join(' or ')})` }
       : { message: ctx.defaultError },
 });
+const harnessMode = z.enum(HARNESSES, {
+  errorMap: (issue, ctx) =>
+    issue.code === 'invalid_enum_value'
+      ? { message: `harness: "${String(issue.received)}" is not supported (expected ${HARNESSES.join(' or ')})` }
+      : { message: ctx.defaultError },
+});
+const gooseMode = z.enum(GOOSE_MODES, {
+  errorMap: (issue, ctx) =>
+    issue.code === 'invalid_enum_value'
+      ? { message: `goose.mode: "${String(issue.received)}" is not supported (expected one of ${GOOSE_MODES.join(', ')})` }
+      : { message: ctx.defaultError },
+});
 
 const posInt = z.number().int().positive();
 
 /** Schema for mandrel-loop.config.json. */
 export const configSchema = z
   .object({
+    harness: harnessMode.default(D.harness),
+    goose: z
+      .strictObject({
+        provider: z.string().min(1).optional(),
+        workerProvider: z.string().min(1).optional(),
+        criticProvider: z.string().min(1).optional(),
+        mode: gooseMode.default(D.gooseMode),
+        builtins: z.array(z.string().min(1)).default([...D.gooseBuiltins]),
+        maxTurns: posInt.optional(),
+        noProfile: z.boolean().default(D.gooseNoProfile),
+        mcpExtension: z.boolean().default(D.gooseMcpExtension),
+      })
+      .default({}),
     mandrel: z.strictObject({
       url: z.string().url(),
       project: z.string().min(1),

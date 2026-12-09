@@ -124,6 +124,36 @@ export const SIZE_TAG_PREFIX = 'size:';
 /** Sizes the planner may assign. */
 export const PUNCH_SIZES = ['xs', 's', 'm', 'l', 'xl'] as const;
 
+/** Supported agent harnesses for the loop; first entry is the default (Goose Dev Kit). */
+export const HARNESSES = ['goose', 'claude'] as const;
+
+/** Values Goose's GOOSE_MODE environment variable accepts. */
+export const GOOSE_MODES = ['auto', 'smart_approve', 'approve', 'chat'] as const;
+
+/** `goose run` CLI flags, env vars, and JSON output fields (Goose Dev Kit / oi-kit). */
+export const GOOSE_RUN_CONFIG = {
+  /** Env var naming the goose binary; falls back to `defaultBin`. */
+  binEnv: 'MANDREL_LOOP_GOOSE_BIN',
+  defaultBin: 'goose',
+  subcommand: 'run',
+  instructionsFlag: '-i',
+  stdinTarget: '-',
+  noSessionFlag: '--no-session',
+  noProfileFlag: '--no-profile',
+  outputFormatFlag: '--output-format',
+  outputFormat: 'json',
+  providerFlag: '--provider',
+  modelFlag: '--model',
+  builtinFlag: '--with-builtin',
+  maxTurnsFlag: '--max-turns',
+  httpExtensionFlag: '--with-streamable-http-extension',
+  modeEnv: 'GOOSE_MODE',
+  noColorEnv: 'NO_COLOR',
+  noColorValue: '1',
+  /** Per-run log prefix for Goose runs. */
+  logPrefix: 'goose run:',
+} as const;
+
 /** `claude` JSON output: every plan/worker/critic run asks for it so the run reports its cost. */
 export const CLAUDE_RUN_CONFIG = {
   outputFormatFlag: '--output-format',
@@ -164,6 +194,11 @@ export const MERGE_MODES = ['pr', 'direct'] as const;
 /** `mandrel-loop.config.json`: defaults and file locations. */
 export const CONFIG_DEFAULTS = {
   fileName: 'mandrel-loop.config.json',
+  harness: HARNESSES[0],
+  gooseMode: GOOSE_MODES[0],
+  gooseBuiltins: ['developer'] as readonly string[],
+  gooseNoProfile: true,
+  gooseMcpExtension: false,
   tokenEnv: 'MANDREL_TOKEN',
   actor: 'loop',
   repoMain: 'main',
@@ -186,8 +221,39 @@ export const CONFIG_DEFAULTS = {
 
 /** Credentials the worker and `gh` may use, by NAME. Values are never read into output. */
 export const AUTH_CONFIG = {
-  /** Worker credential env names, in report order. */
+  /** Worker credential env names for the Claude harness, in report order. */
   workerEnv: ['CLAUDE_CODE_OAUTH_TOKEN', 'ANTHROPIC_API_KEY'],
+  /** Worker credential/provider env names for the Goose harness, in report order. */
+  gooseWorkerEnv: [
+    'GOOSE_PROVIDER',
+    'OPENAI_API_KEY',
+    'ANTHROPIC_API_KEY',
+    'GOOGLE_API_KEY',
+    'GEMINI_API_KEY',
+    'OPENROUTER_API_KEY',
+    'DATABRICKS_TOKEN',
+    'OLLAMA_HOST',
+  ],
+  /** Non-secret Goose runtime/config env vars forwarded to Goose child processes. */
+  gooseEnvPassthrough: [
+    'GOOSE_PROVIDER',
+    'GOOSE_MODEL',
+    'GOOSE_MODE',
+    'GOOSE_CONFIG_DIR',
+    'NO_COLOR',
+    'XDG_CONFIG_HOME',
+    'APPDATA',
+    'LOCALAPPDATA',
+    'USERPROFILE',
+    'DATABRICKS_HOST',
+  ],
+  /** Goose config file locations, relative to HOME (existence only). */
+  gooseConfigFiles: [
+    ['.config', 'goose', 'config.yaml'],
+    ['AppData', 'Roaming', 'Block', 'goose', 'config', 'config.yaml'],
+  ] as readonly (readonly string[])[],
+  gooseConfigDirEnv: 'GOOSE_CONFIG_DIR',
+  gooseConfigFileName: 'config.yaml',
   /** Claude Code credentials file, relative to HOME (existence only). */
   workerCredentialsFile: ['.claude', '.credentials.json'],
   ghTokenEnv: 'GH_TOKEN',

@@ -1,0 +1,37 @@
+{
+  "command": "bash scripts/oss-gate.sh",
+  "qualifiedCommit": "456e81279b10ed868f71411bfed4fb8a77e9b9fa",
+  "exit": 0,
+  "node": "22.23.5",
+  "stages": [
+    "D ok         npm ci: mcp-server mandrel-command adapters loop",
+    "T ok         6 packages",
+    "L ok         5 packages, 0 errors",
+    "U ok         mcp-server unit, frontend, backend (no-DB populations)",
+    "H ok         36 shell tests passed",
+    "S ok         gitleaks 8.18.4 .gitleaks.toml, tree + history: no leaks",
+    "R ok         12 classes, 0 banned, 138 allowed by 31 reasoned entries"
+  ],
+  "testSummaries": [
+    "mcp: Test Files  75 passed (75)",
+    "mcp: Tests  1218 passed (1218)",
+    "frontend: Test Files  166 passed (166)",
+    "frontend: Tests  2307 passed (2307)",
+    "backend: Test Suites: 1 skipped, 70 passed, 70 of 71 total",
+    "backend: Tests:       16 skipped, 1246 passed, 1262 total"
+  ],
+  "mcpServerBuildExit": 0,
+  "earlierFullGateAttempt": {
+    "exit": 2,
+    "unmeasured": "D",
+    "reason": "sterile npm ping could not resolve the package registry without the configured proxy",
+    "passed": [
+      "H",
+      "S",
+      "R"
+    ],
+    "privateLogSha256": "8be4e38c2e45589dfa45ea20d4fdb8379afd7cdee748956c14a5d651a44624d6"
+  },
+  "replayEnvironment": "fresh checkout with a private npm configuration for the current package proxy and certificate",
+  "privateGateLogSha256": "63211d9c62a6859626a3ff4f4740f715b8183f2ccc8342028e5df943d7fffbd2"
+}

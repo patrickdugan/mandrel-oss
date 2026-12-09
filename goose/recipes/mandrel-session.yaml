@@ -1,0 +1,33 @@
+version: "1.0.0"
+title: "Mandrel Coding Session"
+description: "Interactive Goose coding session backed by Mandrel's typed-edge knowledge graph (Treewalker) over Streamable HTTP MCP."
+instructions: |
+  You are working in a Mandrel-backed project repository.
+  1. Call `discover` (action: "catalog") or `project` (action: "current") to orient yourself in Mandrel.
+  2. Recall prior decisions and context with `recall_thread` or `smart_search` before making architectural changes.
+  3. Record key architectural decisions, root causes, and handoff notes back to Mandrel as you work.
+prompt: |
+  Connect to Mandrel project "{{ project }}", check the current thread and open tasks, and summarize where work left off.
+parameters:
+  - key: project
+    input_type: string
+    requirement: optional
+    default: "default"
+    description: "Mandrel project name to inspect at session start."
+  - key: mandrel_url
+    input_type: string
+    requirement: optional
+    default: "http://localhost:8080/mcp"
+    description: "Mandrel Streamable HTTP MCP endpoint URL."
+extensions:
+  - type: builtin
+    name: developer
+    display_name: Developer
+    timeout: 300
+    bundled: true
+  - type: streamable_http
+    name: mandrel
+    display_name: Mandrel Memory Graph
+    description: "Persistent typed-edge knowledge graph and task board"
+    uri: "{{ mandrel_url }}"
+    timeout: 60

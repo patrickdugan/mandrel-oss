@@ -87,6 +87,15 @@ missing from it or a row names a key the loader does not accept
 
 | Key | Default | Meaning |
 | --- | --- | --- |
+| `harness` | `goose` | Agent harness driving planner, worker, and critic runs: `goose` (Goose Dev Kit / `goose run`) or `claude` (`claude -p`). |
+| `goose.provider` | unset | Default Goose provider passed via `goose run --provider` (for example `anthropic`, `openai`, `google`, `ollama`, `openrouter`). When omitted, Goose uses `GOOSE_PROVIDER` or its `config.yaml` default. |
+| `goose.workerProvider` | unset | Provider override for worker runs; falls back to `goose.provider`. |
+| `goose.criticProvider` | unset | Provider override for critic runs; falls back to `goose.provider`. |
+| `goose.mode` | `auto` | Passed via `GOOSE_MODE` to Goose child processes (`auto`, `smart_approve`, `approve`, `chat`). Unattended runs need `auto`. |
+| `goose.builtins` | `["developer"]` | Built-in Goose extensions passed via `--with-builtin` for worker and critic runs. |
+| `goose.maxTurns` | unset | Optional turn cap passed via `goose run --max-turns` for worker and critic runs. |
+| `goose.noProfile` | `true` | Pass `--no-profile` to `goose run` so user Desktop extensions do not interfere with deterministic unattended runs. |
+| `goose.mcpExtension` | `false` | When `true`, passes `--with-streamable-http-extension <mandrel.url>/mcp` so Goose workers/critics can call Mandrel MCP tools directly. |
 | `mandrel.url` | required | Base URL of your Mandrel server, for example `https://you.mandrel.example` (hosted) or `http://localhost:8080` (self-hosted). The loop speaks MCP over streamable HTTP to `<url>/mcp`; a URL that already ends in `/mcp` is used as is. Must be a valid URL. |
 | `mandrel.project` | required | Name of the Mandrel project whose punches the loop works. It must already exist. |
 | `mandrel.tokenEnv` | `MANDREL_TOKEN` | Name of the environment variable holding the Mandrel token. |

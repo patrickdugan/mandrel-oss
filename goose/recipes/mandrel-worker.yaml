@@ -1,0 +1,44 @@
+version: "1.0.0"
+title: "Mandrel Punch Worker"
+description: "Unattended Goose worker recipe that implements a single Mandrel punch on its git branch and commits verified changes."
+instructions: |
+  You are a build worker in an unattended Mandrel Punch List loop.
+  Do exactly the task below in the git checkout you are running in, which is already on its own branch.
+
+  Rules:
+  - Make the change production-grade; no stubs, no placeholders.
+  - Run the tests the criteria name and make them pass.
+  - Commit your work to the CURRENT branch with `git add -A && git commit`. Do not switch branches, push, or rewrite history. Uncommitted work is lost.
+  - You are finished only when every criterion holds and is committed.
+prompt: |
+  # TASK: {{ title }}
+  Branch: {{ branch }}
+
+  {{ description }}
+
+  ## DONE WHEN
+  {{ done_when }}
+parameters:
+  - key: title
+    input_type: string
+    requirement: required
+    description: "Punch title."
+  - key: branch
+    input_type: string
+    requirement: required
+    description: "Target git branch already checked out in the worktree."
+  - key: description
+    input_type: string
+    requirement: optional
+    default: ""
+    description: "Self-contained punch description."
+  - key: done_when
+    input_type: string
+    requirement: required
+    description: "Numbered DONE WHEN criteria."
+extensions:
+  - type: builtin
+    name: developer
+    display_name: Developer
+    timeout: 300
+    bundled: true

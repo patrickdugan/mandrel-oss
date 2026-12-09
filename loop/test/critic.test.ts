@@ -43,6 +43,7 @@ let markerLine: string | null;
 
 const config = parseConfig(
   JSON.stringify({
+    harness: 'claude',
     mandrel: { url: 'http://localhost:8080', project: 'p' },
     models: { worker: 'worker-model', critic: 'critic-model' },
     repos: { 'repo:r': { path: REPO, gate: 'true' } },
@@ -117,6 +118,7 @@ describe('critic transitions', () => {
     const { board, id, claimId } = await setup();
     const custom = parseConfig(
       JSON.stringify({
+        harness: 'claude',
         mandrel: { url: 'http://localhost:8080', project: 'p' },
         models: { worker: 'worker-model', critic: 'critic-model' },
         repos: { 'repo:r': { path: REPO, gate: 'true' } },

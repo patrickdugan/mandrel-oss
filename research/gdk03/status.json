@@ -1,0 +1,21 @@
+{
+  "baseline": "fa3f17f24d916ca5eb2fea17ecd4d2bdd1bbcf13",
+  "environment": {
+    "python": "3.13.5",
+    "git": "2.47.3"
+  },
+  "localTests": {
+    "passed": 9,
+    "failed": 0,
+    "seconds": 0.804,
+    "scope": "real local SQLite, HTTP, Git and simulated lost response"
+  },
+  "liveAgentTrials": 0,
+  "hostedCI": "unverified",
+  "verdict": "INTEGRATE_REAL_MANDREL_CLAIMS_AND_RUNTIME",
+  "testedBlobs": {
+    "coordinator.py": "0a6433d0328980f489b53a2ddeb0a4bd234d19e8",
+    "runtime.py": "cf4667fd7ce0a9211ebd9d11c3c7c2b320267a0c",
+    "test_coordinator.py": "50139b629b761efb25baa6cd990d795f06b3fb44"
+  }
+}

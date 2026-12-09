@@ -183,8 +183,10 @@ export interface SessionConfig {
    * has no derivable actor it falls to the flagged `anonymous` actor exactly as today. When
    * TRUE, the action gate REJECTS such a write with a clear error naming the missing
    * `X-Actor-ID` header (fail loud) instead of silently minting an anonymous
-   * session. This is the mechanism to deprecate `http-default`/anonymous once first-party
-   * callers all declare actors (watch sessions_created_anonymous_actor → ~0, then flip this
+   * session. Inbound task claim, renewal, release and update operations also
+   * require an actor under this flag. This is the mechanism to deprecate
+   * `http-default`/anonymous once first-party callers all declare actors (watch
+   * sessions_created_anonymous_actor → ~0, then flip this
    * on PER ENVIRONMENT). Independent of resolverMode — it gates the incoming header, not
    * resolution. Env: MANDREL_SESSION_REQUIRE_ACTOR. Default false.
    */

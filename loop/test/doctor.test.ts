@@ -21,6 +21,7 @@ function configFile(extra: Record<string, unknown> = {}): string {
   writeFileSync(
     file,
     JSON.stringify({
+      harness: 'claude',
       mandrel: { url: FAKE_URL, project: 'p' },
       models: { worker: 'a', critic: 'b' },
       ...extra,
@@ -40,7 +41,9 @@ async function exec(
     out: push,
     err: push,
     env,
-    ...(cmd === 'doctor' ? { board: opts.board ?? (() => new FakeBoard()) } : {}),
+    board: opts.board ?? (() => new FakeBoard()),
+    // The run command still executes its first tick. Stop before its daemon wait.
+    ...(cmd === 'run' ? { signal: AbortSignal.abort() } : {}),
     auth: { uid: () => opts.uid ?? 1000, ghAuthOk: () => opts.gh ?? false },
   });
   return { code, output: lines.join('\n') };
@@ -272,7 +275,9 @@ describe('doctor live checks', () => {
   });
 
   it('exits 2 naming git-identity when git has no user.email', async () => {
-    const r = await exec('doctor', allSet, { config: cfg(withRemote(repo('noid', false))) });
+    // An empty HOME leaves system Git configuration visible on managed hosts.
+    const env = gitPath('#!/bin/sh\nGIT_CONFIG_NOSYSTEM=1 exec REAL "$@"\n');
+    const r = await exec('doctor', env, { config: cfg(withRemote(repo('noid', false))) });
     expect(r.code).toBe(2);
     expect(r.output).toContain('git-identity');
     expect(r.output).toContain('user.email');

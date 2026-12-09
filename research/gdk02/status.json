@@ -1,0 +1,25 @@
+{
+  "baseline": "2e97ca03d072c52490a7b4607da2f3045252d2fe",
+  "receipt": {
+    "scenarios": 32,
+    "checks": 576,
+    "categories": {
+      "lease": 128,
+      "scope": 64,
+      "provenance": 64,
+      "recovery": 64,
+      "fence": 128,
+      "budget": 64,
+      "publication": 64
+    },
+    "liveTrials": 0
+  },
+  "scope": "V8 pure reference transitions; Node replay and hosted gate unverified",
+  "verdict": "VERIFY_REAL_CLAIM_AND_CLOUD_RUNTIME",
+  "blockers": [
+    "no Luna lifecycle tool exposed",
+    "no live Mandrel or provider runtime",
+    "canonical gate not verified",
+    "atomic storage and publication outbox not implemented"
+  ]
+}

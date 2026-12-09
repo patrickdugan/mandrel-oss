@@ -1,0 +1,66 @@
+{
+  "gooseMcpHeaderProbe": {
+    "boundary": "Goose 1.62.0 native streamable HTTP into an isolated synthetic header fixture",
+    "liveMandrelWrites": 0,
+    "cloudModelCalls": 0,
+    "firstAttempt": {
+      "gooseExit": 1,
+      "requests": 0,
+      "reason": "Goose extension bootstrap needed writable /tmp",
+      "privateLogSha256": "752001b4aacbd1a5696fd40e4bfdccdaf2469a4f32a7a4fac7281bc5ffe9be46"
+    },
+    "observations": [
+      {
+        "config": "shipped",
+        "gooseExit": 0,
+        "mcpRequests": [
+          {
+            "method": "server/discover",
+            "credentialResolved": false,
+            "credentialWasLiteral": true,
+            "actorAttached": true,
+            "projectAttached": false
+          }
+        ]
+      },
+      {
+        "config": "explicit",
+        "gooseExit": 0,
+        "mcpRequests": [
+          {
+            "method": "server/discover",
+            "credentialResolved": true,
+            "credentialWasLiteral": false,
+            "actorAttached": true,
+            "projectAttached": true
+          }
+        ]
+      }
+    ]
+  },
+  "inferenceCredentialExpiry": {
+    "unsupportedRouteBeforeExpiry": 404,
+    "sameBearerAfterExpiry": 401,
+    "ttlSeconds": 1,
+    "inferenceCalls": 0
+  },
+  "luna": {
+    "documentedLifecycleInterfaceDiscovered": false,
+    "capabilitiesBlockedByAdapter": [
+      "creation",
+      "isolation",
+      "scoped_task_delivery",
+      "evidence_retrieval",
+      "termination",
+      "termination_confirmation",
+      "replacement"
+    ]
+  },
+  "registeredBenchmark": {
+    "pairsRegistered": 32,
+    "armsRegistered": 4,
+    "liveTrials": 0,
+    "netPairedWins": null,
+    "advancement": "blocked"
+  }
+}

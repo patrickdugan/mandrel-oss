@@ -225,7 +225,7 @@ export async function tick(deps: TickDeps, consecutiveNotStarted = 0): Promise<T
   const tally = new CostTally();
   const onCost: CostSink = (role, punchId, costUsd) => {
     tally.add(costUsd);
-    deps.err(costLine(role, punchId, costUsd));
+    deps.err(costLine(role, punchId, costUsd, config.harness));
   };
   await criticSweep(deps, onCost);
 

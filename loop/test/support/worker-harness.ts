@@ -38,6 +38,7 @@ export function makeHarness(fakeClaude: string, extra: Partial<Task> = {}, envEx
   chmodSync(script, 0o755);
   const config = parseConfig(
     JSON.stringify({
+      harness: 'claude',
       mandrel: { url: 'http://localhost:8080', project: 'p' },
       repos: { 'demo-repo': { path: repo, gate: 'true' } },
       models: { worker: 'w-model', critic: 'c-model' },

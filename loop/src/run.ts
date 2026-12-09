@@ -35,7 +35,7 @@ export interface Deps {
   env: NodeJS.ProcessEnv;
   /** The board for this run, built from the loaded config. */
   board: (env: NodeJS.ProcessEnv, config: LoopConfig, fetch?: typeof globalThis.fetch) => Board;
-  planner: (env: NodeJS.ProcessEnv, onCost?: CostSink) => PlannerRunner;
+  planner: (env: NodeJS.ProcessEnv, onCost?: CostSink, config?: LoopConfig) => PlannerRunner;
   auth?: Partial<AuthDeps>;
   /** Overrides for the `doctor` live checks (git, filesystem). */
   doctor?: Partial<DoctorDeps>;
@@ -145,7 +145,7 @@ async function tickLoop(d: Deps, config: LoopConfig, forever: boolean): Promise<
       const r = await tick({ board, config, env: d.env, err: d.err }, streak);
       streak = r.consecutiveNotStarted;
       d.err(`tick: dispatched ${r.dispatched}, ${r.outcomes.map((o) => o.outcome).join(',') || 'no workers'}${
-          r.claudeRuns > 0 ? `, ${r.claudeRuns} claude run(s), cost ${formatCost(r.costUsd)}` : ''
+          r.claudeRuns > 0 ? `, ${r.claudeRuns} ${config.harness} run(s), cost ${formatCost(r.costUsd)}` : ''
         }`);
       if (r.halted) {
         d.err(`run: stopping after ${TICK_CONFIG.maxConsecutiveNotStarted} consecutive not-started workers`);
@@ -270,7 +270,11 @@ export async function run(argv: readonly string[], overrides: Partial<Deps> = {}
       }
       const config = loadConfig(configFile, { home: d.env.HOME });
       const repoKeys = Object.keys(config.repos);
-      const punches = planFromSpec(readFileSync(planRest[0]!, 'utf8'), d.planner(d.env, (role, id, usd) => d.err(costLine(role, id, usd))), repoKeys);
+      const punches = planFromSpec(
+        readFileSync(planRest[0]!, 'utf8'),
+        d.planner(d.env, (role, id, usd) => d.err(costLine(role, id, usd, config.harness)), config),
+        repoKeys,
+      );
       writeFileSync(outFile, `${JSON.stringify(punches, null, 2)}\n`);
       const violations = lintPunches(punches, undefined, repoKeys);
       violations.forEach((v) => d.out(formatViolation(v)));

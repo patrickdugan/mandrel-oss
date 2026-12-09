@@ -1,8 +1,10 @@
 import { existsSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { join } from 'node:path';
-import { AUTH_CONFIG, CONFIG_DEFAULTS } from './config.js';
+import { AUTH_CONFIG, CONFIG_DEFAULTS, type HARNESSES } from './config.js';
 import type { LoopConfig } from './settings.js';
+
+export type HarnessKind = (typeof HARNESSES)[number];
 
 /** Everything the preflight touches outside itself, injectable for tests. */
 export interface AuthDeps {
@@ -23,14 +25,20 @@ export const defaultAuthDeps = (env: NodeJS.ProcessEnv): AuthDeps => ({
 
 /**
  * Every credential env name `doctor` can ask for, by default: the Mandrel token, the worker
- * credentials and the gh token. The README documents exactly this set (docs-env-names test).
+ * credentials (Goose + Claude) and the gh token. The README documents exactly this set (docs-env-names test).
  */
-export const AUTH_ENV_NAMES: readonly string[] = [CONFIG_DEFAULTS.tokenEnv, ...AUTH_CONFIG.workerEnv, AUTH_CONFIG.ghTokenEnv];
+export const AUTH_ENV_NAMES: readonly string[] = [
+  ...new Set([CONFIG_DEFAULTS.tokenEnv, ...AUTH_CONFIG.gooseWorkerEnv, ...AUTH_CONFIG.workerEnv, AUTH_CONFIG.ghTokenEnv]),
+];
 
 /** The allow-listed environment handed to child processes. Nothing else is inherited. */
-export function childEnv(env: NodeJS.ProcessEnv): NodeJS.ProcessEnv {
+export function childEnv(env: NodeJS.ProcessEnv, harness: HarnessKind = 'claude'): NodeJS.ProcessEnv {
+  const keys =
+    harness === 'goose'
+      ? [...AUTH_CONFIG.childEnvBase, ...AUTH_CONFIG.gooseWorkerEnv, ...AUTH_CONFIG.gooseEnvPassthrough]
+      : [...AUTH_CONFIG.childEnvBase, ...AUTH_CONFIG.workerEnv];
   const out: NodeJS.ProcessEnv = {};
-  for (const k of [...AUTH_CONFIG.childEnvBase, ...AUTH_CONFIG.workerEnv]) {
+  for (const k of keys) {
     const v = env[k];
     if (v) out[k] = v;
   }
@@ -43,7 +51,16 @@ export interface PreflightResult {
   warnings: string[];
 }
 
-/** Checks root, the Mandrel token, a worker credential and (pr mode) a gh credential. */
+function hasGooseConfig(env: NodeJS.ProcessEnv, fileExists: (path: string) => boolean): boolean {
+  const customDir = env[AUTH_CONFIG.gooseConfigDirEnv];
+  if (customDir && fileExists(join(customDir, AUTH_CONFIG.gooseConfigFileName))) return true;
+  const home = env.HOME || env.USERPROFILE;
+  if (home && AUTH_CONFIG.gooseConfigFiles.some((parts) => fileExists(join(home, ...parts)))) return true;
+  if (env.APPDATA && fileExists(join(env.APPDATA, 'Block', 'goose', 'config', AUTH_CONFIG.gooseConfigFileName))) return true;
+  return false;
+}
+
+/** Checks root, the Mandrel token, a worker credential (for the configured harness) and (pr mode) a gh credential. */
 export function preflight(config: LoopConfig, deps: AuthDeps): PreflightResult {
   const problems: string[] = [];
   const warnings: string[] = [];
@@ -60,13 +77,23 @@ export function preflight(config: LoopConfig, deps: AuthDeps): PreflightResult {
   const tokenEnv = config.mandrel.tokenEnv;
   if (!env[tokenEnv]) problems.push(`missing Mandrel token: ${tokenEnv}`);
 
-  const home = env.HOME;
-  const hasWorkerEnv = AUTH_CONFIG.workerEnv.some((k) => Boolean(env[k]));
-  const hasCredFile = Boolean(home) && deps.fileExists(join(home!, ...AUTH_CONFIG.workerCredentialsFile));
-  if (!hasWorkerEnv && !hasCredFile) {
-    problems.push(
-      `missing worker credential: set ${AUTH_CONFIG.workerEnv.join(' or ')}, or sign in with Claude Code (${join('~', ...AUTH_CONFIG.workerCredentialsFile)})`,
-    );
+  if (config.harness === 'goose') {
+    const hasGooseEnv = AUTH_CONFIG.gooseWorkerEnv.some((k) => Boolean(env[k]));
+    const hasConfig = hasGooseConfig(env, deps.fileExists);
+    if (!hasGooseEnv && !hasConfig) {
+      problems.push(
+        `missing Goose provider credential: set ${AUTH_CONFIG.gooseWorkerEnv.join(' or ')}, or configure Goose (~/.config/goose/config.yaml via \`goose configure\`)`,
+      );
+    }
+  } else {
+    const home = env.HOME;
+    const hasWorkerEnv = AUTH_CONFIG.workerEnv.some((k) => Boolean(env[k]));
+    const hasCredFile = Boolean(home) && deps.fileExists(join(home!, ...AUTH_CONFIG.workerCredentialsFile));
+    if (!hasWorkerEnv && !hasCredFile) {
+      problems.push(
+        `missing worker credential: set ${AUTH_CONFIG.workerEnv.join(' or ')}, or sign in with Claude Code (${join('~', ...AUTH_CONFIG.workerCredentialsFile)})`,
+      );
+    }
   }
 
   if (config.merge.mode === 'pr' && !env[AUTH_CONFIG.ghTokenEnv] && !deps.ghAuthOk(env)) {

@@ -10,7 +10,7 @@ const base = {
 const load = (o: unknown) => parseConfig(JSON.stringify(o), '/cfg', { home: '/h' });
 
 describe('nested config keys are rejected like top-level ones', () => {
-  it.each(['worker', 'critic', 'merge', 'mandrel', 'models', 'notify'])('unknown key inside %s names the full path', (section) => {
+  it.each(['goose', 'worker', 'critic', 'merge', 'mandrel', 'models', 'notify'])('unknown key inside %s names the full path', (section) => {
     const cfg = { ...base, [section]: { ...((base as Record<string, object>)[section] ?? {}), user: 'loop' } };
     expect(() => load(cfg)).toThrow(ConfigError);
     expect(() => load(cfg)).toThrow(new RegExp(`${section}\\.user|${section}: .*user`));

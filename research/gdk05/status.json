@@ -1,0 +1,35 @@
+{
+  "baseline": "add794a1acd283862fa8c891af1e63cb37a9fb5f",
+  "localReplay": {
+    "gdk03": {
+      "passed": 9,
+      "seconds": 0.769
+    },
+    "gdk04": {
+      "passed": 14,
+      "seconds": 8.413
+    },
+    "probeFixture": {
+      "passed": 5,
+      "live": false
+    },
+    "syntax": [
+      "python compile",
+      "Node strip-types syntax",
+      "bash -n"
+    ]
+  },
+  "livePreflight": {
+    "exit": 2,
+    "blocker": "missing prerequisite: psql"
+  },
+  "livePostgresTrials": 0,
+  "liveAgentTrials": 0,
+  "hostedCI": "unverified",
+  "verdict": "EXECUTE_LIVE_GATE_ON_PROVISIONED_HOST",
+  "checkedBlobs": {
+    "research/gdk05/probe.py": "8ee61065cfa831c79f9be8b1d78b6a0934dd6339",
+    "mcp-server/src/tests/gdk05Live.contract.test.ts": "d769d8e2becee43389404cd67156bd9535b6b42c",
+    "research/gdk05/run-live.sh": "8a201e43312d04ec4c44b4d4a5e4f38dc2d0d795"
+  }
+}

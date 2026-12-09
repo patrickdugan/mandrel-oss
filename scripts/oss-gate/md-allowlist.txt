@@ -11,6 +11,14 @@ LICENSE*
 adapters/README.md
 config/README.md
 infra/README.md
+goose/README.md
+research/gdk01/PROTOCOL.md
+research/gdk02/PROTOCOL.md
+research/gdk03/README.md
+research/gdk04/README.md
+research/gdk05/README.md
+research/gdk06/README.md
+research/gdk06/REPORT.md
 docs/**
 loop/**
 evals/**
