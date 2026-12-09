@@ -63,6 +63,32 @@ attempts and their metering remain in the failure receipt.
 
 [Cycle receipts](receipts/goose-cycles.json) · [Failure receipts](receipts/goose-failures.json) · [Environment and source receipt](receipts/qualification.json)
 
+## Native Goose MCP authorization
+
+Goose 1.62.0 completed 11 cases through a disposable, controller-owned MCP
+endpoint. The client ran in network-isolated containers and used a local
+scripted provider to select the calls. The endpoint bound each bearer and
+session to one project, task and actor. It exposed task details and one
+claim-fenced canary update.
+
+The authorized Goose read and write passed. Five out-of-scope or destructive
+tool calls were refused after MCP initialization. Four credential or identity
+cases were refused at connection. The direct boundary checks passed 20
+additional denials. A separate read succeeded with the second project's own
+grant. The expiry check advanced the deadline of an established session.
+PostgreSQL independently verified exactly one version increment, one
+actor-attributed canary note and its matching claim audit event. Both
+out-of-scope rows were identical before and after the run. Replaying the
+authorized write was refused and left state unchanged.
+
+The first valid Goose connections stopped at native `server/discover`.
+The scoped endpoint supplied a method-not-found response so Goose could
+negotiate legacy initialization. A second run reached initialization but
+was refused by the native DNS rebinding guard. The endpoint now sets the
+trusted authority in both HTTP header representations while keeping that
+guard active. The successful replay used Mandrel's native initialization
+and tool handlers behind those compatibility steps. [Probe receipt](receipts/native-mcp.json)
+
 ## Portability and scientific evaluation
 
 The Goose adapter supports worker creation, scoped task delivery, evidence
@@ -75,24 +101,19 @@ the paired difference between interrupted Mandrel and interrupted native
 Goose. The study requires verified direct Goose MCP authorization, comparable
 durable native session storage and matched budgets. The registration also calls
 for a separate replay of 32 live fault schedules.
-The actual Goose transport sent the literal bearer placeholder and no project
-header with the shipped extension configuration during a separate header
-fixture probe. Declaring the environment key and providing the project header
-made Goose send the expected bearer, actor and project. The fixture observed
-the discovery request. Direct Goose reads and writes against live Mandrel
-remain unverified. Mandrel's transport reads the project header from the
-client, while its token principal carries user and actor identity. A scoped
-worker endpoint must enforce the assigned project independently of client
-headers.
+The shipped extension configuration sent a literal bearer placeholder and no
+project header in the initial header fixture. The live probe declares its
+credential environment key explicitly. The controller establishes project
+scope and actor attribution from its grant and checks them independently of
+client headers. The live result covers the task allowlist and disposable
+setup above.
 
 The four-arm study has no observations. Completion, recovery cost, repeated
 work, checkpoint fidelity, violations and the four-net-win threshold remain
 unmeasured at benchmark scale.
 
-The next justified compute action is a direct Goose MCP probe against a
-disposable Mandrel server through a controller-owned endpoint that enforces
-project scope and expiration. Verify two-project read and write isolation
-and persistence by server-side audit. Use the local inference stack for that
-probe and the registered fault schedules.
+The next justified compute action is a matched interrupted and uninterrupted
+native Goose session storage check on the local inference stack, alongside
+the registered live fault schedules.
 
 [Header and credential receipts](receipts/preflight.json)

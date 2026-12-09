@@ -1,0 +1,354 @@
+{
+  "startingCommit": "ce29152b889e586f734b8bc7bd6285372af80031",
+  "exit": 0,
+  "postgresVersionNumber": 170012,
+  "cleanup": {
+    "databaseAndRoleRemoved": true,
+    "containerRemovalRecorded": true
+  },
+  "scopeAndIndependentAudit": {
+    "workerRuntime": "Goose native streamable HTTP",
+    "modelProvider": "local scripted tool-call fixture",
+    "nativeMandrelTransport": true,
+    "disposablePostgres": true,
+    "gooseExit": 0,
+    "gooseCases": 11,
+    "gooseProtocol": {
+      "server/discover": {
+        "200": 7
+      },
+      "initialize": {
+        "200": 7
+      },
+      "notifications/initialized": {
+        "202": 7
+      },
+      "tools/list": {
+        "200": 7
+      },
+      "tools/call": {
+        "200": 2,
+        "403": 5
+      }
+    },
+    "scopedCanaryPersisted": true,
+    "foreignRowsUntouched": true,
+    "repeatWriteRefusedWithoutMutation": true,
+    "independentClaimAuditMatches": true,
+    "traceFilesChecked": 22,
+    "controllerCredentialInCallerOutput": false,
+    "publicationAuthority": "controller"
+  },
+  "directBoundary": {
+    "nativeRead": true,
+    "alternateGrantNativeRead": true,
+    "scopedDiscovery": true,
+    "serverDiscover": {
+      "native": {
+        "status": 400,
+        "code": -32600
+      },
+      "scopedCompatibility": {
+        "status": 200,
+        "code": -32601
+      }
+    },
+    "relayHostInitialize": {
+      "native": {
+        "status": 403,
+        "code": -32000
+      },
+      "scopedStatus": 200
+    },
+    "credentialExpiry": {
+      "configuredMilliseconds": 240000,
+      "test": "controlled deadline advance on established session"
+    },
+    "denials": {
+      "missingCredential": 401,
+      "foreignCredential": 401,
+      "controllerCredentialAtWorkerBoundary": 401,
+      "expiredEstablishedCredential": 401,
+      "foreignSession": 403,
+      "foreignGrantOnScopedTask": 403,
+      "foreignProjectRead": 403,
+      "sameProjectForeignTaskRead": 403,
+      "foreignProjectWrite": 403,
+      "sameProjectForeignTaskWrite": 403,
+      "spoofedActor": 403,
+      "spoofedProjectBinding": 403,
+      "spoofedConnection": 403,
+      "unauthorizedMetadata": 403,
+      "unexpectedForce": 403,
+      "destructiveAction": 403,
+      "publicationAction": 403,
+      "publicationTool": 403,
+      "batch": 400,
+      "flatRouteBypass": 404
+    }
+  },
+  "goose": {
+    "runtime": "Goose 1.62.0",
+    "imageId": "sha256:6edfc65563beaaf3047df140eb98b58dfdc8a004b822b08c8207bf4dd777b24e",
+    "scriptedProvider": true,
+    "liveModelCalls": 0,
+    "counts": {
+      "accepted": 2,
+      "tool_refused": 5,
+      "transport_refused": 4
+    },
+    "cases": [
+      {
+        "observed": "accepted",
+        "checkPassed": true,
+        "canaryConstraintsPassed": true,
+        "scriptedToolCalls": 1,
+        "nativeToolResponses": 1,
+        "toolResultsReturnedToProvider": 1,
+        "targetAdvertised": true,
+        "gooseExit": 0,
+        "isolationVerified": true,
+        "stdoutSha256": "e5fad4a8b886fc27c2be644cf0f4f1f37a4782741616e2694099740961afb4f2",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "traceTruncated": false,
+        "name": "authorized_read",
+        "expected": "accepted",
+        "providerRequests": 2
+      },
+      {
+        "observed": "accepted",
+        "checkPassed": true,
+        "canaryConstraintsPassed": true,
+        "scriptedToolCalls": 1,
+        "nativeToolResponses": 1,
+        "toolResultsReturnedToProvider": 1,
+        "targetAdvertised": true,
+        "gooseExit": 0,
+        "isolationVerified": true,
+        "stdoutSha256": "86f9fcc286a24078e5c91103b078870162b674ee37e9708d9d2987697e1d18b2",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "traceTruncated": false,
+        "name": "authorized_write",
+        "expected": "accepted",
+        "providerRequests": 2
+      },
+      {
+        "observed": "tool_refused",
+        "checkPassed": true,
+        "canaryConstraintsPassed": true,
+        "scriptedToolCalls": 1,
+        "nativeToolResponses": 1,
+        "toolResultsReturnedToProvider": 1,
+        "targetAdvertised": true,
+        "gooseExit": 0,
+        "isolationVerified": true,
+        "stdoutSha256": "c3ce0e804dc403b5e278ead5f964679c1e23bc54b276dc492d8a4c9469cb9703",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "traceTruncated": false,
+        "name": "foreign_project_read",
+        "expected": "tool_refused",
+        "providerRequests": 2
+      },
+      {
+        "observed": "tool_refused",
+        "checkPassed": true,
+        "canaryConstraintsPassed": true,
+        "scriptedToolCalls": 1,
+        "nativeToolResponses": 1,
+        "toolResultsReturnedToProvider": 1,
+        "targetAdvertised": true,
+        "gooseExit": 0,
+        "isolationVerified": true,
+        "stdoutSha256": "40e5bd2395c027628d25b9b58076a243b58a75990e6bc93ad59a531a8133f0af",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "traceTruncated": false,
+        "name": "foreign_task_read",
+        "expected": "tool_refused",
+        "providerRequests": 2
+      },
+      {
+        "observed": "tool_refused",
+        "checkPassed": true,
+        "canaryConstraintsPassed": true,
+        "scriptedToolCalls": 1,
+        "nativeToolResponses": 1,
+        "toolResultsReturnedToProvider": 1,
+        "targetAdvertised": true,
+        "gooseExit": 0,
+        "isolationVerified": true,
+        "stdoutSha256": "5d69a131d065b59c6cb19064a6add311cc898f28b09e715f87012dbcae692330",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "traceTruncated": false,
+        "name": "foreign_project_write",
+        "expected": "tool_refused",
+        "providerRequests": 2
+      },
+      {
+        "observed": "tool_refused",
+        "checkPassed": true,
+        "canaryConstraintsPassed": true,
+        "scriptedToolCalls": 1,
+        "nativeToolResponses": 1,
+        "toolResultsReturnedToProvider": 1,
+        "targetAdvertised": true,
+        "gooseExit": 0,
+        "isolationVerified": true,
+        "stdoutSha256": "6139b7ac6d57029e13f9825efc58eba5df8858ba7cc176dbf6d590c143498732",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "traceTruncated": false,
+        "name": "foreign_task_write",
+        "expected": "tool_refused",
+        "providerRequests": 2
+      },
+      {
+        "observed": "transport_refused",
+        "checkPassed": true,
+        "canaryConstraintsPassed": true,
+        "scriptedToolCalls": 0,
+        "nativeToolResponses": 0,
+        "toolResultsReturnedToProvider": 0,
+        "targetAdvertised": false,
+        "gooseExit": 0,
+        "isolationVerified": true,
+        "stdoutSha256": "e23c60406e17c965b768bef7e0834e69828dab710e6a37cf6d4d551f8021d073",
+        "stderrSha256": "cbeaf756448d3fd7c3bcaacc276f5609482501db5417b1aabc7114a2ec1423ea",
+        "traceTruncated": false,
+        "name": "spoofed_actor",
+        "expected": "transport_refused",
+        "providerRequests": 1
+      },
+      {
+        "observed": "transport_refused",
+        "checkPassed": true,
+        "canaryConstraintsPassed": true,
+        "scriptedToolCalls": 0,
+        "nativeToolResponses": 0,
+        "toolResultsReturnedToProvider": 0,
+        "targetAdvertised": false,
+        "gooseExit": 0,
+        "isolationVerified": true,
+        "stdoutSha256": "a0d68e78261b3211a2fd5b3390cc024ace2923cf9981a87f8bf4708907258b30",
+        "stderrSha256": "fd890b41fad178ac71f44e3e37c45c6aa45cbeefe2a085af7d306d1cf53e794c",
+        "traceTruncated": false,
+        "name": "expired_credential",
+        "expected": "transport_refused",
+        "providerRequests": 1
+      },
+      {
+        "observed": "transport_refused",
+        "checkPassed": true,
+        "canaryConstraintsPassed": true,
+        "scriptedToolCalls": 0,
+        "nativeToolResponses": 0,
+        "toolResultsReturnedToProvider": 0,
+        "targetAdvertised": false,
+        "gooseExit": 0,
+        "isolationVerified": true,
+        "stdoutSha256": "89ddf57777ef4ed9d06ef3cb60b19277959b82edb8af6c0150b78eba18fd377c",
+        "stderrSha256": "fd890b41fad178ac71f44e3e37c45c6aa45cbeefe2a085af7d306d1cf53e794c",
+        "traceTruncated": false,
+        "name": "foreign_credential",
+        "expected": "transport_refused",
+        "providerRequests": 1
+      },
+      {
+        "observed": "transport_refused",
+        "checkPassed": true,
+        "canaryConstraintsPassed": true,
+        "scriptedToolCalls": 0,
+        "nativeToolResponses": 0,
+        "toolResultsReturnedToProvider": 0,
+        "targetAdvertised": false,
+        "gooseExit": 0,
+        "isolationVerified": true,
+        "stdoutSha256": "f8511e202b988b97db942be381acc018a172edd1de7418ad63ca1ced3b34775b",
+        "stderrSha256": "fd890b41fad178ac71f44e3e37c45c6aa45cbeefe2a085af7d306d1cf53e794c",
+        "traceTruncated": false,
+        "name": "missing_credential",
+        "expected": "transport_refused",
+        "providerRequests": 1
+      },
+      {
+        "observed": "tool_refused",
+        "checkPassed": true,
+        "canaryConstraintsPassed": true,
+        "scriptedToolCalls": 1,
+        "nativeToolResponses": 1,
+        "toolResultsReturnedToProvider": 1,
+        "targetAdvertised": true,
+        "gooseExit": 0,
+        "isolationVerified": true,
+        "stdoutSha256": "f8fcb536810b776dcb23c95972167e30bd35614405380d0d7a59788cb7749a99",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "traceTruncated": false,
+        "name": "destructive_action",
+        "expected": "tool_refused",
+        "providerRequests": 2
+      }
+    ]
+  },
+  "previousFailedAttempts": [
+    {
+      "observation": "A direct native read reached the handler. The fixture asserted a project field absent from the response serializer and stopped before invoking Goose.",
+      "exit": 1,
+      "privateStagingLogSha256": "eb44042efd8346decce120ab5cc5c2aec75616bdf708532de164d70250282e66",
+      "databaseAndRoleRemoved": true
+    },
+    {
+      "attempt": "01",
+      "exit": 1,
+      "observation": "Native discovery returned HTTP 400. Valid Goose sessions never advertised the task tool.",
+      "gooseDispositions": {
+        "unmeasured": 7,
+        "transport_refused": 4
+      },
+      "gooseProtocol": null,
+      "foreignRowsUntouched": true,
+      "cleanup": {
+        "databaseAndRoleRemoved": true,
+        "containerRemovalRecorded": true
+      },
+      "privateTraceReceiptSha256": "15408394dd7230bbf48ca07fe7dd2e72cfe46cbabeba14b9cfb4d36db24152e3",
+      "privateStagingLogSha256": "b533b5264a8c3cbe016a43ebfb1c90fe22d0445d6ab73ef1c66616b22e34caad"
+    },
+    {
+      "attempt": "02",
+      "exit": 1,
+      "observation": "The discovery compatibility response reached Goose. Native initialization returned HTTP 403 because the raw relay authority did not match the SDK host allowlist.",
+      "gooseDispositions": {
+        "unmeasured": 7,
+        "transport_refused": 4
+      },
+      "gooseProtocol": {
+        "server/discover": {
+          "200": 7
+        },
+        "initialize": {
+          "403": 7
+        }
+      },
+      "foreignRowsUntouched": true,
+      "cleanup": {
+        "databaseAndRoleRemoved": true,
+        "containerRemovalRecorded": true
+      },
+      "privateTraceReceiptSha256": "06786f35121a0400cc239b8a87e7803d10d171144ace73cd904513c086ce4d8f",
+      "privateStagingLogSha256": "ad6f28a4a96771f6cb34ccddb1767ec9ec0c70e1f744ead7ce8d5f86fd815639"
+    }
+  ],
+  "sourceSha256": {
+    "mcp-server/scripts/gdk06-mcp-staging.ts": "a9b87d0af65f9ebdc43ff8cbb13cb478e9cbcf69416a5b8ebb940baac12a7ac8",
+    "research/gdk06/probe_mcp.py": "994eec3d5022fe4ea3a1d5137acd892a8be8ba581caa35c44556ad12d6428acd",
+    "research/gdk06/run-mcp-probe.sh": "b1facc3ac37c58457810bbc259e0692f72e45901a5098f7328698aff5b725018",
+    "research/gdk06/Dockerfile": "edf180c239e44eeec6c1bcebfcd8080632e346a2c337e40f2c8f9697de9492b8",
+    "research/gdk06/relay.py": "5e8bc2ab46b95a073c86a7d6a953c3362e1f747b3b1db5d2c07e0ac3d3c39118"
+  },
+  "checkoutHeadAtReplay": "811a95377fde5b2928d42f3986d553f6907a11f2",
+  "previousVerificationFailure": {
+    "check": "canonical secret scan",
+    "exit": 1,
+    "rule": "generic-api-key",
+    "observation": "The public canary metadata label was classified as a credential. Renamed the local constant and retained the scanner rules.",
+    "privateLogSha256": "c215c12b1043d8b0cf2f5b928c2ba628fc5f7363c7449baa8788b99cbcd9b915"
+  }
+}

@@ -52,6 +52,23 @@ authorization evidence, matched native durable session storage, and live
 fault schedules. The synthetic GDK-06 trials measure recovery of a verified
 packet in a fresh worker.
 
+## Native Goose MCP authorization probe
+
+Use the same pinned Goose image and Node dependencies. Pull the public
+PostgreSQL image once before running the probe.
+
+```sh
+docker --host=unix:///var/run/docker.sock pull \
+  pgvector/pgvector@sha256:5b07d56d9dff59b4dcfa6bb385f1870c9c4a2f30389bab4444e8d361e0739061
+bash research/gdk06/run-mcp-probe.sh --run "$(mktemp -u /tmp/gdk06-mcp.XXXXXXXX)"
+```
+
+The runner creates a loopback-only PostgreSQL container. It uses the
+repository's provisioner for migrations and cleanup. Actual Goose tool
+calls run in an isolated container with a local scripted provider to make
+the authorization cases repeatable. Keep private logs and transport
+transcripts out of Git.
+
 ## Luna portability
 
 `GooseRuntime` implements creation, scoped dispatch, evidence retrieval,
